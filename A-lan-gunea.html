@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="eu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Itsasargi BHI · Hezi+ A lan-gunea</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f6f7;color:#1e3848;font:17px/1.47 Calibri,"Segoe UI",Arial,sans-serif;margin:0}main,header,footer{max-width:1110px;margin:auto;padding:18px 24px}header,.row,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}header{padding-top:25px}header strong{color:#275976;font-size:22px}header b{font-size:14px;letter-spacing:.08em;color:#a03e28}.row{justify-content:flex-start}h1,h2,h3{letter-spacing:-.015em;line-height:1.17;margin:0 0 .55em}h1{font-size:clamp(24px,3.1vw,35px)}h2{font-size:24px;color:#214f62}h3{font-size:19px;margin-top:18px}p{margin:.45em 0 .8em}main{padding-top:0}article,.paper{background:white;padding:clamp(16px,2.5vw,34px);border:1px solid #d8e1e5;border-radius:14px}section[hidden],[hidden]{display:none!important}.minor,footer{font-size:14px;color:#455d6a}button,select,textarea,input,a{font:inherit}button,.lnk{cursor:pointer;border-radius:8px;background:#205865;color:white;padding:10px 15px;font-size:16px;font-weight:700;border:1px solid transparent;text-decoration:none}button:disabled{background:#e3e9eb;color:#58707c;cursor:default}button:not(:disabled):hover,.lnk:hover{box-shadow:0 0 0 2px #547d8a}button.aux,.lnk.aux{background:white;border:1px solid #afc8cc;color:#245265}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #ce652e;outline-offset:3px}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:17px 0}nav button{background:#dae8ed;color:#1e3848;text-align:left;min-height:60px;padding:12px}nav button:nth-child(2){background:#d9ede5}nav button:nth-child(3),nav button:nth-child(4){background:#f5dfd7}nav button:nth-child(5){background:#e3dff1}nav button[aria-current=step]{outline:3px solid #205865;outline-offset:1px}
+#metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 19px}#metrics div{background:#fff;padding:12px 14px;border-radius:10px;border:1px solid #d9e2e5;font-size:15px}#metrics b{display:block;font-size:25px;color:#205865;line-height:1.2}#metrics div.gap{background:#ffeae2}.banner{border-left:6px solid #b54f36;background:#fbf7f1;padding:17px 21px;border-radius:10px}.banner p{margin:0}
+.note,.warn,.ok{padding:13px 16px;margin:14px 0 18px;border-radius:7px;background:#eef4fa;border-left:4px solid #3a7293}.warn{background:#fff0e9;border-color:#ab4024}.ok{background:#e7f5ed;border-color:#307453}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}label{display:block;font-weight:600;margin:12px 0}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}select,textarea,input[type=text]{display:block;color:inherit;border-radius:7px;border:1px solid #afc3cb;padding:10px;width:100%;background:white;font-weight:400;margin-top:5px}textarea{min-height:95px;resize:vertical}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;border-bottom:1px solid #dde7ec;text-align:right}th{background:#eaf1f4;color:#214e64}th:first-child,td:first-child{text-align:left}tr.highlight{background:#fff1e4}.scroll{overflow:auto;margin:.65em 0}details{padding:13px 0;border-bottom:1px solid #dce7ec}summary{cursor:pointer;font-weight:700;color:#245467}#case{border:0;border-radius:14px;width:min(94vw,660px);padding:24px;color:inherit}#case::backdrop{background:#153c4b9c}#case .aux{float:right}.copy{white-space:pre-wrap;overflow-wrap:anywhere}.plain{color:#295368;font-weight:bold}#message{font-size:15px;font-weight:700;color:#23564e;margin:6px 0}.onlyprint{display:none}.screen{font-size:1.16em}.screen .banner{padding:27px}#full{margin-top:15px}#fitxa .paper{margin-bottom:18px}#out{margin-top:20px}li{padding:3px}footer a{color:#265668}
+@media(max-width:760px){header,footer,main{padding:13px}header{padding-bottom:3px}nav,#metrics,.grid{grid-template-columns:1fr 1fr;gap:7px}nav button{min-height:44px;font-size:15px}#metrics div:last-child,nav button:last-child{grid-column:span 2}#metrics div{padding:9px}button,.lnk{padding:9px 11px;font-size:15px}td,th{font-size:14px;padding:8px 5px}h2{font-size:22px}.banner{padding:15px}body{font-size:16px}}
+@page{size:A4;margin:16mm}@media print{body{font:11pt/1.3 Arial;color:#142d40;background:white}header .row,nav,#metrics,button,.lnk,#case,footer,.noprint,#message,.editbox{display:none!important}.onlyprint{display:block}header,article,main,.paper{padding:0;border:none}header{margin-bottom:15px}.paper{break-inside:avoid}.copy{min-height:42px;border-bottom:1px solid #abc;padding:8px 0}h2{font-size:16pt}h3{font-size:12pt}.note,.ok,.warn{padding:9px 12px}#fitxa h3{margin:10px 0 4px}a{text-decoration:none;color:inherit}}
+</style></head>
+<body>
+<header><div><strong>Hezi+ &nbsp; / &nbsp; Itsasargi BHI</strong><br><b>3. SAIOA &nbsp; · &nbsp; A LAN-GUNEA</b></div>
+<div class="row"><button id="source">Kasuaren datuak</button><button class="aux" id="sheet">A lan-fitxa</button><button class="aux" id="reset">Berrabiarazi</button></div></header>
+<main>
+<div id="work">
+<div class="banner"><h1>Lehen hiruhilekoa ixteko prest?</h1><p>2026–2027 &nbsp; / &nbsp; 1. hiruhilekoa &nbsp; / &nbsp; Abenduak 10</p><p class="minor">BeAren lan-mahaia. Proba gidatua. Datuak fikziozkoak dira. Ez da daturik bidaltzen HIKUra edo familietara.</p></div>
+<nav aria-label="Zikloa"><button data-step="0">1. Plangintza</button><button data-step="1">2. Jarraipena</button><button data-step="2">3. Egiaztapena</button><button data-step="3">4. HIKU prestatu</button><button data-step="4">5. Doikuntza</button></nav>
+<div id="metrics"></div>
+<section id="step0"><article>
+<h2>383 izen-emate. Zenbat ikasle?</h2>
+<p>Itsasargi BHIn 520 ikasle eta 48 irakasle daude. Lehen hiruhilekoan 20 irakaslek 21 jarduera gidatu dituzte. Ikasle batzuek jarduera bat baino gehiago aukeratu dute.</p>
+<p class="note"><b>Taldearen erronka</b><br>Bilatu falta den datua, egiaztatu ikasle kopurua eta erabaki zer aldatuko duzuen DBH 2ko irakurketa-tailerrean.</p>
+<div class="grid"><div><h3>10:30–10:45 &nbsp; Azalpena</h3><p>Begiratu bost urratsei. Zer informazio behar dugu ikasle bat bi aldiz ez zenbatzeko?</p></div><div><h3>10:45–11:15 &nbsp; Proba praktikoa</h3><p>4–6 laguneko taldeetan, banatu lanak. Pertsona batek gidatuko du ordenagailua, beste batek datuak egiaztatuko ditu, eta beste bik idazkari eta bozeramaile lanak egingo dituzte.</p></div></div>
+<button data-step="2">Bilatu hutsunea</button>
+<details><summary>Jardueren plangintza eta gauzatzea</summary><div id="plan" class="scroll"></div></details>
+</article></section>
+<section id="step1" hidden><article>
+<h2>Irakurketa: ulertu eta azaldu</h2>
+<p>DBH 2 &nbsp; / &nbsp; He-Indartuz &nbsp; / &nbsp; 15 ikasle &nbsp; / &nbsp; 9 saio, 60 minutukoak</p>
+<p class="note">2026ko abenduaren 10eko saioa. Egiaztatu irakaslearen koadernoa <b>Kasuaren datuak</b> atalean. Marka hutsa ez da hutsegitea.</p>
+<label>Naia Larrinaga Etxeberria<select id="mark"><option value="">Bete gabe</option><option value="P">Etorri da</option><option value="A">Ez da etorri</option><option value="J">Hutsegite justifikatua</option><option value="L">Berandu etorri da</option></select></label>
+<div class="row"><button id="saveMark">Bertaratzea gorde</button><button class="aux" data-step="2">Egiaztapenera itzuli</button></div>
+<p id="attStatus" role="status"></p>
+<details><summary>Ikusi 15 ikasleen bederatzi saioak</summary><p class="minor">B = bertan egon da. E = ez da etorri. J = hutsegite justifikatua. L = berandu iritsi da. ? = datua falta da.</p><div id="matrix" class="scroll"></div></details>
+</article></section>
+<section id="step2" hidden><article>
+<h2>Hiruhilekoa egiaztatu</h2>
+<div id="issue" role="status"></div>
+<div class="row"><button data-step="1" id="toMark">Itzuli saioen erregistrora</button><button id="filter" class="aux">Saioak edo markak falta</button></div>
+<div class="scroll" id="filtered"></div>
+<h3>Mailakako kontrastea</h3><div class="scroll" id="grades"></div>
+<p>Konparatu kopuruak idazkaritzako erregistroarekin. Zer gertatu da parte-hartzaile kopuruarekin?</p>
+<label><input type="checkbox" id="review"> Matrikula eta saioak kasuko erregistroekin alderatu ditugu.</label>
+<div class="row"><button id="verify" disabled>Egiaztapena gorde</button><button data-step="3" class="aux">HIKU prestatu</button></div>
+</article></section>
+<section id="step3" hidden><article>
+<h2>HIKUrako barne-laburpena</h2>
+<div id="vstatus"></div><div id="hiku" class="scroll"></div><button id="csv" disabled>Taula agregatua (CSV)</button>
+<p class="minor">Gutxienez behin etorritakoak zenbatu dira. Astez asteko parte-hartze erregularra aztertzeko, beste kalkulu bat egin behar da. Benetako izapidea HIKUn egiten da.</p>
+<h3>Ikastetxeko datuak</h3><div class="grid">
+<label>Astean gutxienez 6 ordu, 3 egunetan edo gehiagotan?<select id="hours"><option value="">Hautatu</option><option>Bai</option><option>Ez</option></select></label>
+<label>Prestakuntzan edo sarean parte hartu al du ikastetxeak?<select id="net"><option value="">Hautatu</option><option>Bai</option><option>Ez</option></select></label></div>
+<h3>Irakurketa: ulertu eta azaldu</h3><p>Azaroaren 10ean hasi zen. Aurreikusitako 20 orduetatik 9 egin dira.</p>
+<div class="scroll" id="rubric"></div>
+<label>Balorazioa eta ebidentzia<textarea id="assessment" maxlength="1800" placeholder="Zer erakusten dute 15 ikaslanek? Zein xede bete dira?"></textarea></label>
+<div class="grid"><label>Eraginaren ebidentzia<select id="impact"><option value="">Hautatu</option><option>Irakurmena</option><option>Bizikidetza</option><option>Ongizate emozionala</option></select></label><label>Hurrengo hiruhilekoan jarraituko du?<select id="decision"><option value="">Hautatu</option><option>Bai</option><option>Ez</option></select></label></div>
+<label>Doikuntza eta haren jarraipena<textarea id="change" maxlength="1200" placeholder="Zer egingo dugu, noiz, eta zer ebidentziarekin egiaztatuko dugu?"></textarea></label>
+<div class="row"><button id="saveDraft">Zirriborroa gorde</button><button data-step="4" class="aux">Doikuntza ikusi</button></div>
+<p id="draftMsg" role="status"></p></article></section>
+<section id="step4" hidden><article><h2>Bigarren hiruhilekoko erabakia</h2><div class="copy" id="finalDraft"></div>
+<p class="note">Bigarren hiruhilekoko planean 20 ordu aurreikusi dira. Jarduerari eutsiz gero, berrerabili aurreko fitxa eta egokitu helburua, ebidentzia eta epea.</p>
+<div class="row"><button data-step="3" class="aux">Balorazioa berrikusi</button><button id="toSheet">Osatu A lan-fitxa</button></div>
+</article></section></div>
+<section id="fitxa" hidden><div class="paper"><h2>A lan-fitxa</h2><p class="minor">Hezi+ &nbsp; / &nbsp; Itsasargi BHI &nbsp; / &nbsp; 3. saioa</p><p class="noprint">11:15–11:25 &nbsp; Adostu erabilera bat, zalantza bat eta hobekuntza bat. 11:25–11:30 &nbsp; Prestatu minutu bateko azalpena.</p>
+<div id="answers"></div><h3>Irakurketa-tailerraren erabakia</h3><div class="copy" id="decisionCopy"></div>
+<div class="row" id="out"><button class="aux" id="back">Itzuli probara</button><button id="print">Inprimatu edo PDF gisa gorde</button><button id="txt">Deskargatu erantzunak</button></div></div></section>
+<div id="message" role="status"></div></main>
+<dialog id="case"><button class="aux" id="closeCase">Itxi</button><h2>Kasuaren datuak</h2><p>Itsasargi BHI. 2026ko abenduaren 10eko simulazioa.</p><h3>Idazkaritzako datuak</h3><div id="register" class="scroll"></div>
+<p>Astelehenetik ostiralera 11 ordu-tarte eskaintzen dira, 60 minutukoak. Zenbait jarduera aldi berean egiten dira. BeAk Hezi+ prestakuntzan parte hartu du.</p>
+<h3>Irakaslearen koadernoa</h3><p>Taldea berandu hasi zen, azaroaren 10ean. Ordubeteko bederatzi saio egin dira.</p><p class="warn"><b>Abenduak 10.</b> Naia Larrinaga Etxeberria gelan egon da eta lana entregatu du. Aurreko saioetan eta Eskola Irratian ere parte hartu du.</p>
+<h3>Azken 15 lanen errubrika</h3><div id="sourceRubric" class="scroll"></div><button id="continueCase">Itzuli probara</button></dialog>
+<footer><span>HeziLab &nbsp; / &nbsp; Hezi+ &nbsp; / &nbsp; CC BY-NC-SA 4.0</span><span id="storage">Datu fikziozkoak soilik. Aldaketak fitxa honetan gordetzen dira, itxi arte.</span><button class="aux" id="off">Gorde HTMLa konexiorik gabe erabiltzeko</button></footer>
+<script>
+'use strict';
+function createEngine() {
+    const copy = x => JSON.parse(JSON.stringify(x));
+    const fail = (ok, message) => { if (!ok) throw Error(message); };
+    const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+    const idOK = x => typeof x === 'string' && x.length > 0 && x.length <= 160 && x.trim() === x && !/[\x00-\x1f]/.test(x) && !['__proto__', 'constructor', 'prototype'].includes(x);
+    const canonical = x => JSON.stringify(sort(x));
+    function sort(x) { return Array.isArray(x) ? x.map(sort) : object(x) ? Object.fromEntries(Object.keys(x).sort().map(k => [k, sort(x[k])])) : x; }
+    function ids(xs) { fail(Array.isArray(xs) && xs.every(idOK) && new Set(xs).size === xs.length, 'ID baliogabea edo bikoiztua'); return xs; }
+    function text(x) { fail(typeof x === 'string' && x.length <= 100000, 'Testu baliogabea'); return x; }
+    const empty = () => ({members: [], sessions: [], notes: '', evidence: '', improvement: '', revision: 0});
+    function totals(S) {
+      const t = S.center?.students;
+      if(S.center.stableClassTotal!==undefined) fail(Number.isSafeInteger(Number(S.center.stableClassTotal))&&Number(S.center.stableClassTotal)>=0,'Gela egonkorreko guztizko baliogabea');
+      fail(Array.isArray(t) && t.length === 4 && t.every(n => (typeof n === 'number' || (typeof n === 'string' && /^\d+$/.test(n))) && Number.isSafeInteger(Number(n)) && Number(n) >= 0), 'Zentroko lau mailen guztizkoak falta dira');
+      return S.center.stableClassTotal === undefined ? t.map(Number) : [...t.map(Number), Number(S.center.stableClassTotal)];
+    }
+    function roster(students, S) {
+      fail(Array.isArray(students), 'Ikasle-zerrenda baliogabea'); ids(students.map(s => s.id));
+      const counts = Array(totals(S).length).fill(0);
+      students.forEach(s => { text(s.name); fail(s.name.trim() && Number.isInteger(s.level) && s.level >= 1 && s.level <= totals(S).length, 'Izena edo maila baliogabea'); counts[s.level - 1]++; });
+      fail(counts.every((n, i) => n <= totals(S)[i]), 'Mailako ikasle kopuruak zentroko guztizkoa gainditzen du');
+      return copy(students);
+    }
+    function session(s, allowed, fallback) {
+      fail(object(s) && idOK(s.id), 'Saioaren ID baliogabea');
+      fail(typeof s.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.date) && Number(s.date.slice(0, 4)) > 0 && !isNaN(Date.parse(s.date)) && new Date(s.date).toISOString().slice(0, 10) === s.date, 'Data baliogabea');
+      fail(typeof s.minutes === 'number' && Number.isFinite(s.minutes) && s.minutes > 0, 'Minutuek positiboak izan behar dute');
+      fail([1, 2, 3].includes(s.term), 'Saioaren hiruhilekoa falta da (1–3)');
+      fail(typeof s.cancelled === 'boolean' && object(s.marks), 'Saio baliogabea');
+      const studentIds = ids(s.studentIds === undefined ? fallback : s.studentIds);
+      fail(studentIds.every(id => allowed.includes(id)), 'Saioan ikasle ezezaguna');
+      Object.entries(s.marks).forEach(([id, mark]) => fail(studentIds.includes(id) && ['', 'P', 'A', 'J', 'L'].includes(mark), 'Ikasle edo marka baliogabea'));
+      return {id: s.id, date: s.date, minutes: s.minutes, term: s.term, cancelled: s.cancelled, studentIds: [...studentIds], marks: copy(s.marks)};
+    }
+    function activity(a, allowed) {
+      fail(object(a), 'Jarduera baliogabea'); ids(a.members);
+      fail(a.members.every(id => allowed.includes(id)) && Array.isArray(a.sessions), 'Kide ezezaguna');
+      fail(Number.isSafeInteger(a.revision) && a.revision >= 0, 'Berrikuspen baliogabea');
+      const sessions = a.sessions.map(s => session(s, allowed, a.members)); ids(sessions.map(s => s.id));
+      return {members: [...a.members], sessions, notes: text(a.notes), evidence: text(a.evidence), improvement: text(a.improvement), revision: a.revision};
+    }
+    function source(S) {
+      fail(S?.center && typeof S.center.code === 'string' && S.center.code.trim() && typeof S.center.year === 'string' && S.center.year.trim(), 'Zentroaren kodea eta ikasturtea behar dira');
+      return {center: S.center.code, year: S.center.year};
+    }
+    function validYear(S, sessions) {
+      const match = /^(\d{4})[-/](\d{4})$/.exec(String(S.center.year));
+      fail(match && +match[2] === +match[1] + 1, 'Ikasturtea UUUU-UUUU formatuan behar da (adib. 2026-2027)');
+      sessions.forEach(x => fail(x.date >= match[1] + '-09-01' && x.date <= match[2] + '-08-31', 'Saioaren data ikasturtetik kanpo dago'));
+    }
+    function state(S) {
+      const origin = source(S);
+      fail(Array.isArray(S.activities), 'Jarduera-zerrenda baliogabea');
+      const activityIds = ids(S.activities.map(a => String(a?.id ?? '')));
+      const m = S.attendance === undefined ? {schema: 1, students: [], activities: {}} : copy(S.attendance);
+      fail(m.schema === 1 && object(m.activities), 'Attendance eskema baliogabea');
+      fail(m.source === undefined || canonical(m.source) === canonical(origin), 'Asistentziaren jatorrizko zentroa edo ikasturtea ez dator bat');
+      m.source = origin;
+      m.students = roster(m.students, S); const known = m.students.map(s => s.id);
+      Object.entries(m.activities).forEach(([id, a]) => { fail(activityIds.includes(id), 'Bertaratze-historiak ez du jarduerarik: ' + id); m.activities[id] = {...a, ...activity(a, known)}; validYear(S, m.activities[id].sessions); });
+      return m;
+    }
+    function get(S, id) {
+      fail(idOK(id) && S.activities.some(a => String(a.id) === id), 'Jarduera ezezaguna');
+      return state(S).activities[id] || empty();
+    }
+    function put(S, id, value) {
+      const old = get(S, id), m = state(S);
+      const a = activity(value, m.students.map(s => s.id));
+      validYear(S, a.sessions);
+      a.revision = old.revision + 1; a.receipts = old.receipts || [];
+      m.activities[id] = a; return {...S, attendance: m};
+    }
+    // RFC-style quoted CSV/TSV; IDs are deliberately never coerced to numbers.
+    function parseRoster(source) {
+      const input = String(source).replace(/^\uFEFF/, '').trim(); fail(input, 'Zerrenda hutsik dago');
+      const first = input.split(/\r?\n/)[0], delimiter = first.includes('\t') ? '\t' : first.includes(';') ? ';' : ',';
+      const rows = []; let row = [], cell = '', quoted = false, closed = false;
+      for (let i = 0; i <= input.length; i++) {
+        const c = i === input.length ? '\n' : input[i];
+        if (quoted) { if (c === '"' && input[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') { quoted = false; closed = true; } else cell += c; }
+        else if (c === '"') { fail(!cell && !closed, 'CSV komatxo baliogabeak'); quoted = true; }
+        else if (c === delimiter || c === '\n' || c === '\r') {
+          row.push(cell.trim()); cell = ''; closed = false;
+          if (c !== delimiter) { if (row.some(Boolean)) rows.push(row); row = []; if (c === '\r' && input[i + 1] === '\n') i++; }
+        } else { fail(!closed || /\s/.test(c), 'CSV baliogabea'); if (!closed) cell += c; }
+      }
+      fail(!quoted, 'CSV komatxo irekiak');
+      if (rows[0]?.map(x => x.toLowerCase()).join(';') === 'id;name;level') rows.shift();
+      fail(rows.length > 0 && rows.every(r => r.length === 3 && /^[1-5]$/.test(r[2])), 'Erabili ID;name;level (1–4; 5 = Gela egonkorra)');
+      const students = rows.map(([id, name, level]) => ({id, name, level: Number(level)})); ids(students.map(s => s.id)); return students;
+    }
+    function addStudents(S, incoming) {
+      const m = state(S); m.students = roster([...m.students, ...incoming], S); return {...S, attendance: m};
+    }
+    function renameStudent(S, id, name) {
+      const m = state(S); fail(m.students.some(s => s.id === id), 'Ikasle ezezaguna');
+      m.students.find(s => s.id === id).name = name; roster(m.students, S); return {...S, attendance: m};
+    }
+    function membership(S, aid, sid, add, retain = false) {
+      const a = get(S, aid); fail(state(S).students.some(s => s.id === sid), 'Ikasle ezezaguna');
+      if (add) { fail(!a.members.includes(sid), 'Ikaslea dagoeneko kide da'); a.members.push(sid); }
+      else {
+        fail(a.members.includes(sid), 'Ikaslea ez da kidea');
+        const history = a.sessions.some(s => s.studentIds.includes(sid) && !!s.marks[sid]);
+        fail(!history || retain, 'Asistentzia badago: berretsi historia gordetzea');
+        a.members = a.members.filter(id => id !== sid);
+        if (!retain) a.sessions.forEach(s => { s.studentIds = s.studentIds.filter(id => id !== sid); delete s.marks[sid]; });
+      }
+      return put(S, aid, a);
+    }
+    function stats(S, term = 'all') {
+      fail(term === 'all' || [1, 2, 3].includes(Number(term)), 'Hiruhileko baliogabea');
+      const m = state(S), enrolled = new Set(), actual = new Set(); let missing = 0, expected = 0;
+      const activities = (S.activities || []).map(meta => {
+        const a = m.activities[String(meta.id)] || empty(), participants = new Set(); let cells = 0, unknown = 0, attendances = 0, absences = 0;
+        a.members.forEach(id => enrolled.add(id));
+        const sessions = a.sessions.filter(s => !s.cancelled && (term === 'all' || s.term === Number(term)));
+        sessions.forEach(s => s.studentIds.forEach(id => {
+          cells++; const mark = Object.prototype.hasOwnProperty.call(s.marks, id) ? s.marks[id] : ''; if (!mark) unknown++;
+          if (mark === 'P' || mark === 'L') { participants.add(id); actual.add(id); attendances++; }
+          if (mark === 'A' || mark === 'J') absences++;
+        }));
+        missing += unknown; expected += cells;
+        return {levels: totals(S).map((_,i)=>i+1).map(level => ({level, enrolled:m.students.filter(s=>s.level===level && a.members.includes(s.id)).length, participants:m.students.filter(s=>s.level===level && participants.has(s.id)).length})), id: String(meta.id), name: meta.name || '', enrolled: a.members.length, participants: participants.size, sessions: sessions.length, hours: sessions.reduce((n, s) => n + s.minutes, 0) / 60, attendances, absences, missing: unknown, expected: cells};
+      });
+      const levels = totals(S).map((total, i) => {
+        const group = m.students.filter(s => s.level === i + 1);
+        const e = group.filter(s => enrolled.has(s.id)).length, p = group.filter(s => actual.has(s.id)).length;
+        return {level: i + 1, total, roster: group.length, enrolled: e, participants: p, nonparticipants: total - p, percent: total ? p / total * 100 : null};
+      });
+      return {levels, activities, enrolled: enrolled.size, participants: actual.size, nonparticipants: totals(S).reduce((a, b) => a + b, 0) - actual.size, missing, expected, completeness: expected ? (expected - missing) / expected * 100 : null};
+    }
+    const allocated = a => [...new Set([...a.members, ...a.sessions.flatMap(s => s.studentIds)])];
+    function handoff(S, id) {
+      const a = activity(get(S, id), state(S).students.map(s => s.id)), meta = S.activities.find(x => String(x.id) === id);
+      return {schema: 1, kind: 'hezi-attendance-return', center: String(S.center.code), year: String(S.center.year), activityId: id, name: meta.name || '', revision: a.revision, students: state(S).students.filter(s => allocated(a).includes(s.id)), base: copy(a), data: copy(a)};
+    }
+    function previewImport(S, packet) {
+      fail(object(packet) && packet.schema === 1 && packet.kind === 'hezi-attendance-return', 'Itzulera-eskema baliogabea');
+      fail(packet.center === String(S.center.code) && packet.year === String(S.center.year), 'Beste zentro edo ikasturte bateko fitxategia');
+      const current = get(S, packet.activityId), signature = canonical(packet);
+      if ((current.receipts || []).includes(signature)) return {noop: true, activityId: packet.activityId, added: 0, deleted: 0, changed: 0};
+      const expected = handoff(S, packet.activityId);
+      fail(packet.revision === current.revision && canonical(packet.base) === canonical(expected.base), 'Bertsio zaharra edo oinarri desberdina: sortu entrega berria');
+      fail(canonical(packet.students) === canonical(expected.students), 'Ikasleen ID, maila edo izenak aldatu dira');
+      const data = activity(packet.data, expected.students.map(s => s.id));
+      validYear(S, data.sessions);
+      fail(data.revision === current.revision && canonical(data.members) === canonical(current.members), 'Kideak edo berrikuspena ezin dira aldatu');
+      data.sessions.forEach(s => {
+        const prior = current.sessions.find(x => x.id === s.id);
+        fail(canonical(s.studentIds) === canonical(prior ? prior.studentIds : current.members), 'Saioaren ikasle-zerrenda aldatu da');
+      });
+      const added = data.sessions.filter(s => !current.sessions.some(x => x.id === s.id)).length;
+      const deleted = current.sessions.filter(s => !data.sessions.some(x => x.id === s.id)).length;
+      const changed = data.sessions.filter(s => current.sessions.some(x => x.id === s.id && canonical(x) !== canonical(s))).length;
+      return {noop: false, activityId: packet.activityId, added, deleted, changed, sessions: data.sessions.length, notesChanged: ['notes', 'evidence', 'improvement'].some(k => data[k] !== current[k]), data, signature};
+    }
+    function applyImport(S, packet) {
+      const preview = previewImport(S, packet); if (preview.noop) return S;
+      const next = put(S, packet.activityId, preview.data);
+      next.attendance.activities[packet.activityId].receipts.push(preview.signature); next.attendance.activities[packet.activityId].receipts = next.attendance.activities[packet.activityId].receipts.slice(-5); return next;
+    }
+    function csv(S, term = 'all', mode = 'actual') {
+      const d = stats(S, term), rows = [['HIKUn eskuz sartzeko laburpena', mode === 'enrollment' ? 'Matrikula' : 'Benetako parte-hartzea', 'Hiruhilekoa', term], ['Maila', 'Guztira', 'Matrikula bakarra', 'Parte-hartzaile bakarrak', 'Parte hartu gabe', 'Zerrendatuta']];
+      rows.splice(1, 0, ['Zentroa', S.center.code, 'Ikasturtea', S.center.year], ['Egoera', 'BEHIN-BEHINEKOA: berrikusi saio guztiak eta HIKUko definizioa', 'Marka hutsak', d.missing, 'Erregistratutako gelaxkak', d.expected]);
+      d.levels.forEach(l => rows.push([l.level, l.total, l.enrolled, l.participants, l.nonparticipants, l.roster]));
+      rows.push([], ['Jarduera ID', 'Jarduera', 'Matrikula', 'P/L bakarrak', 'DBH1 P/L', 'DBH2 P/L', 'DBH3 P/L', 'DBH4 P/L', ...(S.center.stableClassTotal===undefined?[]:['Gela egonkorra P/L']), 'Saioak', 'Orduak', 'Asistentziak P/L', 'Absentziak A/J', 'Hutsik', 'Espero diren gelaxkak']);
+      d.activities.forEach(a => rows.push([a.id, a.name, a.enrolled, a.participants, ...a.levels.map(l=>l.participants), a.sessions, a.hours, a.attendances, a.absences, a.missing, a.expected]));
+      return '\uFEFF' + rows.map(r => r.map(v => { let s = String(v); if (/^[\s\x00-\x1f]*[=+@-]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }).join(',')).join('\r\n');
+    }
+    return {copy, canonical, empty, state, get, put, parseRoster, addStudents, renameStudent, membership, stats, handoff, previewImport, applyImport, csv, session};
+  }
+  
+const E=createEngine(),n=x=>String(x),num=x=>Number(x)||0;
+const recordKey=(s,t)=>JSON.stringify([String(s.center.code),String(s.center.year),t]);
+const bucket=(s,t)=>s.heziCycleV2?.periods?.[recordKey(s,t)]||{};
+const examOf=(s,t,id)=>bucket(s,t).activities?.find(z=>z.id===id)||null;
+const inPlan=(a,t)=>a.termHours&&Object.keys(a.termHours).some(k=>a.termHours[k]!==null&&a.termHours[k]!==''&&Number.isFinite(Number(String(a.termHours[k]).replace(',','.'))))?num(a.termHours[t])>0:['all',String(t)].includes(String(a.term||'all'));
+function summarize(s,t){
+ const astate=E.state(s), totals=E.stats(s,t), planned=s.activities.filter(a=>inPlan(a,t));
+ const byId=new Map(totals.activities.map(x=>[x.id,x]));
+ const ids=new Set(planned.map(a=>String(a.id)));
+ const rows=s.activities.map(a=>{
+  const id=String(a.id),ss=(astate.activities[id]?.sessions||[]).filter(z=>z.term===t),aStats=byId.get(id);
+  return {id,name:a.name,measure:a.measure||'Neurria zehaztu gabe',planned:ids.has(id),plannedHours:a.termHours?.[t]??null,ss,
+          ...aStats, cancelled:ss.filter(z=>z.cancelled).length,current:examOf(s,t,id),
+          follow:a.followupByTerm?.[t]||{}, fallback:astate.activities[id]||{}};
+ }).filter(x=>x.planned||x.ss.length);
+ const issues=[];
+ if(!planned.length)issues.push('Ez dago hiruhileko honetako jarduerarik plangintzan.');
+ if(!totals.levels.slice(0,4).some(v=>v.total>0))issues.push('Egiaztatu DBHko mailakako matrikula.');
+ if(totals.missing)issues.push(totals.missing===1?'Bertaratze-marka bat osatu behar da.':n(totals.missing)+' bertaratze-marka bete gabe daude.');
+ const missingSessions=rows.filter(v=>v.planned&&!v.ss.length).length;
+ if(missingSessions)issues.push(n(missingSessions)+' jarduera planifikatutan ez dago saio-erregistrorik.');
+ if(rows.some(v=>!v.planned))issues.push('Saioak daude hiruhileko honetan planifikatuta ez dauden jardueretan.');
+ if(rows.some(v=>v.ss.some(x=>!x.cancelled&&!x.studentIds.length)))issues.push('Egindako saio batzuetan ez dago ikasle-zerrendarik.');
+ const signature=JSON.stringify([totals.levels.map(q=>[q.level,q.total,q.participants]),rows.map(r=>[r.id,r.name,r.measure,r.plannedHours,r.ss,r.current,r.follow,r.fallback.notes,r.fallback.evidence,r.fallback.improvement])]);
+ let fp=2166136261; for(let i=0;i<signature.length;i++)fp=Math.imul(fp^signature.charCodeAt(i),16777619)>>>0;
+ const planHours=rows.reduce((x,r)=>x+(r.planned?num(r.plannedHours):0),0);
+ return {totals,rows,issues,fp:fp.toString(16),planned:planned.length,planHours,doneHours:rows.reduce((x,r)=>x+r.hours,0),unfinished:rows.filter(r=>!r.current?.statement||!r.current?.decision).length};
+}
+
+function example(){
+const students=[],activities=[],attendance={schema:1,students,activities:{}};
+const S={center:{name:"Itsasargi BHI",students:[130,132,128,130],code:"999999",year:"2026-2027"},teachers:Array.from({length:48},(_,i)=>'Irakasle '+(1+i)),activities,attendance};
+const id=(l,i)=>'ITS-'+l+'-'+String(i).padStart(3,'0');
+const range=(l,start,len)=>Array.from({length:len},(_,j)=>id(l,start+j));
+S.center.students.forEach((m,l)=>{for(let k=1;k<=m;k++)students.push({id:id(l+1,k),name:l===1&&k===1?'Naia Larrinaga Etxeberria':('Ikaslea '+(l+1)+'-'+String(k).padStart(3,'0')),level:l+1})});
+const weekdays=[0,1,1,2,2,3,3,4,4,5,5,5], teacherNums=[2,1,3,4,13,11,27,48,32,23,16,41,40,33,9,35,20,10,19,9,26];
+function add(key,name,measure,slots,members,done){
+const i=activities.length, a={id:key,name,measure,slots,teacher:S.teachers[teacherNums[i]-1],termHours:{1:slots.length*10,2:slots.length*10,3:slots.length*10}};
+activities.push(a);
+const sessions=[];
+const x=attendance.activities[key]={members,sessions,notes:'',evidence:'',improvement:'',revision:0};
+let dates=[];
+for(let d=new Date('2026-09-21T00:00:00Z');d<=new Date('2026-12-10T00:00:00Z');d.setUTCDate(d.getUTCDate()+1)){
+const dt=d.toISOString().slice(0,10);
+if(['2026-10-12','2026-12-07','2026-12-08'].includes(dt))continue;
+if(slots.some(j=>weekdays[j]===d.getUTCDay()))dates.push(dt);
+}
+if(key==='ind2')dates=dates.filter(dt=>dt>='2026-11-10');
+dates=dates.slice(-done);
+if(dates.length!==done)throw Error('Saio kopurua');
+dates.forEach((date,j)=>{
+ const marks={};
+ members.forEach((m,k)=>{marks[m]=key==='ind2'?((j*15+k)%10===7?'A':'P'):((j*17+k*7+i)%13===2?'A':'P')});
+ sessions.push({id:key+'-'+j,date,term:1,minutes:60,cancelled:false,studentIds:members,marks});
+});
+}
+add('ind2','Irakurketa: ulertu eta azaldu','He-Indartuz',[3,7],range(2,1,15),9);
+add('ind1','Irakurketa: testu akademikoak','He-Indartuz',[1,5],range(1,21,12),18);
+add('ind3','Matematika: problemak pausoz pauso','He-Indartuz',[4,8],range(1,1,12),20);
+add('ind4','Matematika: arrazoiketa eta datuak','He-Indartuz',[2,6],range(2,21,12),18);
+const themes=['Eskola Irratia','Ingurumen-behaketa','Berdinen arteko laguntza','Auzoaren memoria','STEAM erronka','Bizikidetza kooperatiboa','Familia Eskola Irekia','Euskara Plazan','Eskola Irratia','Ingurumen-behaketa','Berdinen arteko laguntza','Auzoaren memoria','STEAM erronka','Arte eta emozioak','Mugikortasun segurua'];
+themes.forEach((name,i)=>{const l=i<8?1:3,start=(i%8)*10+1;add('hob'+i,name+' · DBH '+l+' eta '+(l+1),'He-Hobetuz',[[1,5,3,7,9,10,6,8,10,4,6,8,11,7,3][i]],[...range(l,start,10),...range(l+1,start,10)],i===0?8:i===1||i===9?9:10)});
+add('lagun','Harrera eta laguntza sarea','He-Lagun izan',[1,5],[...range(1,51,10),...range(3,51,5),...range(4,51,5)],20);
+add('bide','Ikasteko ohiturak','Bidelaguna',[3,7,11],[...range(1,41,6),...range(2,41,6)],29);
+const last=attendance.activities.ind2.sessions.at(-1);
+delete last.marks['ITS-2-001'];
+return S;
+}
+function calc(mark){
+ const s=example(); if(mark)s.attendance.activities.ind2.sessions.at(-1).marks['ITS-2-001']=mark;
+ return summarize(s,1)
+}
+
+const $=id=>document.getElementById(id),key='hezi_itsasargi_A_20261210.2';
+const source='<!doctype html>\n'+document.documentElement.outerHTML;
+const prompts=['Taldea edo mahaiaren zenbakia','Zer probatu dugu eta zer gertatu da?','Zertarako erabiliko genuke gure ikastetxean?','Zer zalantza edo behar geratu zaigu?','Zer hobekuntza proposatzen dugu?','Bozeramailearen esaldia. Zer erakutsiko dugu eta zergatik?'];
+const fields=['hours','net','assessment','impact','decision','change'];
+const blank=()=>({mark:'',verified:false,answers:{},draft:'',values:{},step:0});
+let t=blank(),onlyMissing=true;
+function noStore(){$('storage').textContent='Ezin da saioa berriz kargatu. Deskargatu erantzunak itxi aurretik.'}
+try{const saved=JSON.parse(sessionStorage.getItem(key));if(saved?.answers&&saved.values&&[0,1,2,3,4].includes(saved.step))t=saved}catch(e){noStore()}
+function persist(){try{sessionStorage.setItem(key,JSON.stringify(t))}catch(e){noStore()}}
+function table(head,rows){return '<table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function download(name,data,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function labels(v){return v.totals.levels.map(q=>['DBH '+q.level,q.total,q.participants,q.nonparticipants])}
+const head=['Maila','Matrikula','Gutxienez behin','Behin ere ez'];
+const rub=table(['Adierazlea','Xedea','Emaitza'],[['Bi testu lotu eta ondorioa azaldu','% 75','12/15'],['Azken laneko hiru irizpideak bete','% 70','11/15'],['Estrategia testu berri batean erabili','% 80','10/15']]);
+$('sourceRubric').innerHTML=$('rubric').innerHTML=rub;
+$('register').innerHTML=table(head.slice(0,3),[['DBH 1',130,80],['DBH 2',132,80],['DBH 3',128,70],['DBH 4',130,70]]);
+$('answers').innerHTML=prompts.map((p,i)=>'<div><h3>'+p+'</h3><div class="editbox"><textarea id="ans'+i+'" aria-label="'+p+'" maxlength="450" rows="2"></textarea></div><div class="copy onlyprint" id="show'+i+'"></div></div>').join('');
+prompts.forEach((_,i)=>{const z=$('ans'+i);z.value=t.answers[i]||'';$('show'+i).textContent=z.value;z.oninput=()=>{t.answers[i]=z.value;$('show'+i).textContent=z.value;persist()}});
+fields.forEach(k=>{const z=$(k);z.value=t.values[k]||'';z.oninput=()=>{t.values[k]=z.value;t.draft='';$('draftMsg').textContent='Zirriborroa gorde behar da.';draft();persist()}});
+function draft(){$('finalDraft').textContent=$('decisionCopy').textContent=t.draft||'Bete HIKU prestatzeko atala eta gorde zirriborroa.'}
+function show(step,sheet=false){
+ t.step=Number(step);$('work').hidden=sheet;$('fitxa').hidden=!sheet;
+ for(let i=0;i<5;i++)$('step'+i).hidden=i!==t.step;
+ document.querySelectorAll('nav button').forEach((x,i)=>x.setAttribute('aria-current',t.step===i?'step':'false'));
+ $('message').textContent='';persist();window.scrollTo(0,0)
+}
+function paint(){
+ const v=calc(t.mark),r=v.rows[0],ok=t.mark==='P'&&!v.issues.length,verified=ok&&t.verified;
+ $('mark').value=t.mark;
+ $('metrics').innerHTML=[['Jarduerak',v.planned],['Orduak planean',v.planHours],['Egindako orduak',v.doneHours],['Parte-hartzaileak',v.totals.participants],['Marka hutsak',v.totals.missing]].map(([name,count],i)=>'<div class="'+(i===4&&count?'gap':'')+'"><b>'+count+'</b>'+name+'</div>').join('');
+ const planHead=['Jarduera','Arduraduna','Planean (h)','Eginda (h)','Izen-emateak','Marka hutsak'];
+ const demo=example(),planRows=v.rows.map((x,i)=>[x.name,demo.activities[i].teacher,x.plannedHours,x.hours,x.enrolled,x.missing]);
+ $('plan').innerHTML=table(planHead,planRows);
+ $('filtered').innerHTML=onlyMissing?(v.totals.missing?table(planHead,[planRows[0]]):'<p class="minor">Ez da marka hutsik aurkitu.</p>'):table(planHead,planRows);
+ $('filter').textContent=onlyMissing?'Jarduera guztiak':'Saioak edo markak falta';
+ $('issue').className=ok?'ok':'warn';
+ $('issue').textContent=!t.mark?'Bertaratze-marka bat falta da. Bilatu jarduera eta alderatu irakaslearen koadernoarekin.':!ok?'Marka bete duzue, baina ez dator bat irakaslearen koadernoarekin. Berrikusi abenduaren 10eko saioa.':verified?'Egiaztapena gordeta. Taula deskarga dezakezue.':'Ez dago marka hutsik. Alderatu mailakako datuak idazkaritzakoekin.';
+ $('attStatus').textContent='9 saioetan, '+r.attendances+' bertaratze, '+r.absences+' hutsegite eta '+r.missing+' marka huts. '+(!t.mark?'':ok?'Marka koadernoarekin bat dator.':'Berrikusi koadernoa.');
+ const marks={P:'B',L:'L',A:'E',J:'J'};
+ $('matrix').innerHTML=table(['Ikaslea',...r.ss.map(s=>s.date.slice(5).replace('-','/'))],r.ss[0].studentIds.map((id,k)=>[k===0?'Naia':'DBH 2 · '+(k+1),...r.ss.map(s=>marks[s.marks[id]]||'?')]));
+ const grades=labels(v);
+ $('grades').innerHTML=table(head,grades.map(row=>[...row.slice(0,3),ok?row[3]:'Egiaztatu gabe']));
+ $('hiku').innerHTML=table(head,grades.map(row=>[...row.slice(0,3),verified?row[3]:'Egiaztatu gabe']));
+ $('review').checked=verified;$('review').disabled=!ok;$('verify').disabled=true;$('csv').disabled=!verified;
+ $('vstatus').textContent=verified?'Egiaztatuta. 300 ikaslek parte hartu dute eta 220k ez.':'Taula deskargatzeko, osatu 3. urratseko egiaztapena.';
+ $('vstatus').className=verified?'ok':'warn';
+ draft()
+}
+$('review').onchange=()=>{$('verify').disabled=!$('review').checked||t.mark!=='P';if(!$('review').checked){t.verified=false;paint();persist()}};
+$('verify').onclick=()=>{if(t.mark!=='P'||!$('review').checked)return;t.verified=true;paint();persist();$('message').textContent='Egiaztapena gordeta. Ireki «4. HIKU prestatu».'};
+$('mark').onchange=()=>{$('attStatus').textContent='Gorde aldaketa beste urrats batera joan aurretik.'};
+$('saveMark').onclick=()=>{t.mark=$('mark').value;t.verified=false;paint();persist();$('message').textContent='Bertaratzea gordeta. Egiaztatu berriro datuak.'};
+$('filter').onclick=()=>{onlyMissing=!onlyMissing;const keep=$('mark').value;paint();$('mark').value=keep};
+function draftText(){
+ return 'Irakurketa: ulertu eta azaldu · DBH 2 · 9 ordu\n'+$('assessment').value.trim()+'\nEragina — '+$('impact').value+'. Jarraituko du? '+$('decision').value+'.\n'+$('change').value.trim();
+}
+$('saveDraft').onclick=()=>{
+ const missing=fields.find(k=>!$(k).value.trim());
+ if(missing){$('draftMsg').textContent='Osatu eremu guztiak zirriborroa gorde aurretik.';$(missing).focus();return}
+ if($('hours').value!=='Bai'||$('net').value!=='Bai'){$('draftMsg').textContent='Berrikusi ikastetxeko bi erantzunak kasuko datuekin.';return}
+ if($('impact').value!=='Irakurmena'){$('draftMsg').textContent='Zein arlo neurtu du errubrikak? Berrikusi hautaketa.';return}
+ t.draft=draftText();persist();draft();$('draftMsg').textContent='Zirriborroa gordeta. Ireki 5. urratsa.'
+};
+function csvData(mark){
+ const v=calc(mark);
+ return '\uFEFF'+[head,...labels(v),['Guztira',520,v.totals.participants,v.totals.nonparticipants],[],['Jarduera','Neurria','Orduak','Saioak','Marka hutsak'],...v.rows.map(a=>[a.name,a.measure,a.hours,a.sessions,a.missing])].map(row=>row.map(s=>'"'+String(s).replace(/"/g,'""')+'"').join(';')).join('\r\n')
+}
+$('csv').onclick=()=>{if(t.mark==='P'&&t.verified)download('Itsasargi_1H.csv',csvData(t.mark),'text/csv;charset=utf-8')};
+$('source').onclick=()=>{$('case').showModal();$('case').scrollTop=0};
+$('closeCase').onclick=$('continueCase').onclick=()=>$('case').close();
+function leave(){if($('mark').value!==t.mark){$('attStatus').textContent='Sakatu «Bertaratzea gorde» lehenik.';$('saveMark').focus();return false}return true}
+document.querySelectorAll('[data-step]').forEach(el=>el.onclick=()=>{if(leave())show(el.dataset.step)});
+$('sheet').onclick=$('toSheet').onclick=()=>{if(leave())show(t.step,true)};
+$('back').onclick=()=>show(t.step);
+$('print').onclick=()=>window.print();
+$('txt').onclick=()=>download('Itsasargi_A_lan_fitxa.txt','Hezi+ · Itsasargi BHI\n\n'+prompts.map((p,i)=>p+'\n'+(t.answers[i]||'')).join('\n\n')+'\n\n'+(t.draft||''),'text/plain;charset=utf-8');
+$('off').onclick=()=>download('HeziPlus_Itsasargi.html',source,'text/html;charset=utf-8');
+$('reset').onclick=()=>{if(confirm('Tailerreko erantzunak eta aldaketak ezabatu nahi dituzu?')){t=blank();persist();location.reload()}};
+paint();show(t.step,location.hash==='#fitxa');
+</script></body></html>
