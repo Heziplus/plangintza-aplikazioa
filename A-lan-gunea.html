@@ -338,7 +338,12 @@ $('answers').innerHTML=prompts.map((p,i)=>'<div><h3>'+p+'</h3><div class="editbo
 prompts.forEach((_,i)=>{const z=$('ans'+i);z.value=t.answers[i]||'';$('show'+i).textContent=z.value;z.oninput=()=>{t.answers[i]=z.value;$('show'+i).textContent=z.value;persist()}});
 fields.forEach(k=>{const z=$(k);z.value=t.values[k]||'';z.oninput=()=>{t.values[k]=z.value;t.draft='';$('draftMsg').textContent='Zirriborroa gorde behar da.';draft();persist()}});
 function draft(){$('finalDraft').textContent=$('decisionCopy').textContent=t.draft||'Bete HIKU prestatzeko atala eta gorde zirriborroa.'}
+function syncView(sheet){
+ const next=new URL(location.href);next.hash=sheet?'fitxa':'';
+ if(location.href!==next.href)try{history.replaceState(null,'',next.href)}catch(e){}
+}
 function show(step,sheet=false){
+ syncView(sheet);
  t.step=Number(step);$('work').hidden=sheet;$('fitxa').hidden=!sheet;
  for(let i=0;i<5;i++)$('step'+i).hidden=i!==t.step;
  document.querySelectorAll('nav button').forEach((x,i)=>x.setAttribute('aria-current',t.step===i?'step':'false'));
@@ -395,6 +400,10 @@ $('back').onclick=()=>show(t.step);
 $('print').onclick=()=>window.print();
 $('txt').onclick=()=>download('Itsasargi_A_lan_fitxa.txt','Hezi+ · Itsasargi BHI\n\n'+prompts.map((p,i)=>p+'\n'+(t.answers[i]||'')).join('\n\n')+'\n\n'+(t.draft||''),'text/plain;charset=utf-8');
 $('off').onclick=()=>download('HeziPlus_Itsasargi.html',source,'text/html;charset=utf-8');
-$('reset').onclick=()=>{if(confirm('Tailerreko erantzunak eta aldaketak ezabatu nahi dituzu?')){t=blank();persist();location.reload()}};
+$('reset').onclick=()=>{if(confirm('Tailerreko erantzunak eta aldaketak ezabatu nahi dituzu?')){t=blank();persist();syncView(false);location.reload()}};
+window.addEventListener('hashchange',()=>{
+ if(leave())show(t.step,location.hash==='#fitxa');
+ else syncView(!$('fitxa').hidden);
+});
 paint();show(t.step,location.hash==='#fitxa');
 </script></body></html>
