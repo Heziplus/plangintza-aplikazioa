@@ -5231,6 +5231,7 @@ const oldRender=window.render;window.render=function(){oldRender();applyMode();i
 S.view='track';window.render();
 })();
 </script>
+<script src="urteko-excela.js"></script>
 <script id="hezi-zikloa-v2">
 (() => {
 'use strict';
@@ -5359,6 +5360,7 @@ function panel(v,r,cur){
  ${notes.length?tab(['Jarduera','Jarraituko du?','Doikuntza'],notes):'<p>Oraindik ez dago jarraipen-erabakirik jasota. Idatzi «HIKU prestatu» atalean.</p>'}
  <p>HIKUn, berrikusi aurreko jarduerak hurrengo hiruhilekora eramatean. Ez sortu bikoizketarik.</p>
  ${btn('pedagogy','Jarraipen pedagogikoa')} ${btn('acts','Jarduerak berrikusi')}
+ <p>${btn('year-xlsx','Ikasturteko jarraipena deskargatu (.xlsx)')} <span>Barne-erabilerarako: plangintza, saioak, ikasleen markak eta ebaluazioa.</span></p>
  ${term===3?`<p>Deskargatu azken memoria HIKUtik eta igo HEZIGUNEAra. ${year?'Epea: ekainaren 22tik 25era.':'Egiaztatu ikasturteko epea.'}</p>${btn('memory','Urteko barne-laburpena (CSV)')}`:`<p><b>Hurrengo plangintza:</b> ${year?periods[term][0]:'gida ofizialean egiaztatu'}.</p>`}`;
 }
 function activityList(v){
@@ -5433,6 +5435,13 @@ root.addEventListener('click',e=>{
   const v=summarize(S,term);if(v.issues.length||!root.querySelector('[data-cycle-confirm]')?.checked)return;
   if(persist({...bucket(S,term),review:{fp:v.fp,at:new Date().toISOString()}}))msg='Egiaztapena gordeta. Ez da HIKUn aurkeztu.';
   paint();return;
+ }
+ if(id==='year-xlsx'){
+   if(dirty){msg='Gorde aldaketak Excelera eraman aurretik.';const ui=root.querySelector('.hc-alert[role="status"]');if(ui)ui.textContent=msg;else alert(msg);return;}
+   try{
+    if(!window.HeziUrtekoExcel)throw Error('Deskargaren baliabidea ez da kargatu. Berriz ireki orria.');
+    window.HeziUrtekoExcel.download(S,E,summarize);msg='Excelaren deskarga prest. Barne-erabilerarako soilik.';
+   }catch(e){msg='Excela ezin izan da sortu: '+e.message;}paint();return;
  }
  if(id==='csv'||id==='memory'){
   if(!leave())return;dirty=false;
