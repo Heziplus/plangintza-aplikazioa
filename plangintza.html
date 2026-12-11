@@ -5232,6 +5232,7 @@ S.view='track';window.render();
 })();
 </script>
 <script src="urteko-excela.js"></script>
+<script src="ebazpeneko-minimoak.js"></script>
 <script id="hezi-zikloa-v2">
 (() => {
 'use strict';
@@ -5302,6 +5303,7 @@ const css=document.createElement('style');css.textContent=`
 #hezi-cycle :focus-visible{outline:2px solid #5d467e;outline-offset:3px}
 @media(max-width:850px){#hezi-cycle .hc-tabs,#hezi-cycle .hc-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 `;
+if(window.HeziMinimoak)css.textContent+=window.HeziMinimoak.css;
 document.head.append(css);
 TR.eu.nav={cycle:'Hezi+ zikloa',...TR.eu.nav};
 const btn=(id,label,p='')=>`<button type="button" class="hc-btn" data-cycle-do="${id}" ${p}>${label}</button>`;
@@ -5352,14 +5354,15 @@ function worksheet(v,cur){
 function panel(v,r,cur){
  if(step==='plan')return `<h3>${term}. hiruhilekoa prestatu</h3><p>Egiaztatu ikastetxeko datuak, ordutegiak, jarduera bakoitzaren helburua eta ebidentzia. Erabili dagoeneko sortutako jarduerak.</p><div class="hc-row">${btn('center','Ikastetxeko datuak')}${btn('acts','Jarduerak eta helburuak')}${btn('schedule','Ordutegia ireki')}</div><p><b>HIKUko plangintza aurkezteko:</b> ${deadline(0)}.</p>`;
  if(step==='collect')return `<h3>Saioen datuak jaso</h3><div class="hc-alert"><b>He-Indartuz:</b> bi modalitateetan, bertaratzea «Notak eta faltak» aplikazio ofizialean. Astea ixtean aplikazio ofizialak bere jakinarazpenak aktibatzen ditu; tresna honek ez ditu bikoizten.</div><p>Gainerako neurrietarako erabili ikastetxeko prozedura. Bete gabekoa ez da hutsegitea. Ez da mezurik bidaltzen.</p>${btn('tracking','Jarraipeneko jarduerak ireki')}<p><b>Irakasle-fitxa:</b> ireki jarduera → «Irakaslearekin partekatu» → deskargatu fitxa; ondoren, jaso JSONa, berrikusi eta aplikatu. Baimendutako bidea erabili: fitxa ez dago zifratuta.</p>${simulation(v)}`;
- if(step==='check')return `<h3>Hiruhilekoa egiaztatu</h3>${v.issues.length?`<div class="hc-alert"><b>Ebatzi beharrekoak</b><ul>${v.issues.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'<p>Ez da hutsune automatikorik antzeman. Kontrastatu matrikula, erregistratu gabeko saioak eta ikastetxeko erregistro ofizialak.</p>'}${r.review&&!cur?'<p class="hc-alert">Egiaztatu ondoren datuak aldatu dira. Egin berriro egiaztapena.</p>':''}<label><input type="checkbox" data-cycle-confirm ${cur?'checked':''} ${v.issues.length?'disabled':''}> Matrikula eta saioak iturri ofizialekin kontrastatu ditut.</label>${btn('approve','Egiaztapena gorde','disabled')} ${btn('tracking','Itzuli saioen erregistrora')}<p>${v.unfinished} jardueratan falta da HIKUrako balorazio-zirriborroa edo jarraipen-erabakia.</p>${cur?`<p><b>Azken egiaztapena:</b> ${esc(new Date(r.review.at).toLocaleString('eu-ES'))}</p>`:''}`;
+ if(step==='min')return `${btn('min-back','Itzuli egiaztapenera')}${window.HeziMinimoak?window.HeziMinimoak.html(S,E,summarize,term):'<p>Minimoen kontrola ez da kargatu. Berriro ireki orria.</p>'}`;
+ if(step==='check')return `<h3>Hiruhilekoa egiaztatu</h3>${btn('min-open','Ebazpeneko minimoak ikusi')}${v.issues.length?`<div class="hc-alert"><b>Ebatzi beharrekoak</b><ul>${v.issues.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'<p>Ez da hutsune automatikorik antzeman. Kontrastatu matrikula, erregistratu gabeko saioak eta ikastetxeko erregistro ofizialak.</p>'}${r.review&&!cur?'<p class="hc-alert">Egiaztatu ondoren datuak aldatu dira. Egin berriro egiaztapena.</p>':''}<label><input type="checkbox" data-cycle-confirm ${cur?'checked':''} ${v.issues.length?'disabled':''}> Matrikula eta saioak iturri ofizialekin kontrastatu ditut.</label>${btn('approve','Egiaztapena gorde','disabled')} ${btn('tracking','Itzuli saioen erregistrora')}<p>${v.unfinished} jardueratan falta da HIKUrako balorazio-zirriborroa edo jarraipen-erabakia.</p>${cur?`<p><b>Azken egiaztapena:</b> ${esc(new Date(r.review.at).toLocaleString('eu-ES'))}</p>`:''}`;
  if(step==='hiku')return worksheet(v,cur);
  const notes=v.rows.filter(q=>q.current?.decision).map(q=>[esc(q.name),q.current.decision==='yes'?'Bai':'Ez',esc(q.current.adjustment||'—')]);
  const year=String(S.center.year).replace('–','-')==='2026-2027';
  return `<h3>${term<3?'Erabakitakoa hurrengo plangintzara eraman':'Azken memoria prestatu'}</h3>
  ${notes.length?tab(['Jarduera','Jarraituko du?','Doikuntza'],notes):'<p>Oraindik ez dago jarraipen-erabakirik jasota. Idatzi «HIKU prestatu» atalean.</p>'}
  <p>HIKUn, berrikusi aurreko jarduerak hurrengo hiruhilekora eramatean. Ez sortu bikoizketarik.</p>
- ${btn('pedagogy','Jarraipen pedagogikoa')} ${btn('acts','Jarduerak berrikusi')}
+ ${btn('pedagogy','Jarraipen pedagogikoa')} ${btn('acts','Jarduerak berrikusi')} ${btn('min-open','Ebazpeneko minimoak ikusi')}
  <p>${btn('year-xlsx','Ikasturteko jarraipena deskargatu (.xlsx)')} <span>Barne-erabilerarako: plangintza, saioak, ikasleen markak eta ebaluazioa.</span></p>
  ${term===3?`<p>Deskargatu azken memoria HIKUtik eta igo HEZIGUNEAra. ${year?'Epea: ekainaren 22tik 25era.':'Egiaztatu ikasturteko epea.'}</p>${btn('memory','Urteko barne-laburpena (CSV)')}`:`<p><b>Hurrengo plangintza:</b> ${year?periods[term][0]:'gida ofizialean egiaztatu'}.</p>`}`;
 }
@@ -5398,7 +5401,13 @@ function download(name,rows){
  a.href=url;a.download=name;root.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
  msg='Laburpen agregatua deskargatzeko eskatu da.';paint();
 }
-root.addEventListener('input',e=>{if(e.target.closest('[data-cycle-draft]'))dirty=true;});
+root.addEventListener('input',e=>{
+ if(e.target.matches('[data-min-filter]')){
+  const q=e.target.value.toLocaleLowerCase('eu').trim();
+  root.querySelectorAll('[data-min-ik]').forEach(x=>x.hidden=!x.dataset.minIk.includes(q));return;
+ }
+ if(e.target.closest('[data-cycle-draft]'))dirty=true;
+});
 root.addEventListener('change',e=>{
  const x=e.target;
  if(x.matches('[data-cycle-confirm]')){root.querySelector('[data-cycle-do=approve]').disabled=!x.checked||summarize(S,term).issues.length>0;return;}
@@ -5413,6 +5422,16 @@ root.addEventListener('change',e=>{
 });
 root.addEventListener('submit',e=>{
  if(!e.target.matches('[data-cycle-draft]'))return;e.preventDefault();
+ if(e.target.matches('[data-cycle-min]')){
+   try{
+    const minimoak=window.HeziMinimoak.read(e.target,S,E,summarize,term);
+    const old=bucket(S,term), school={...(old.school||{})};
+    if(minimoak.network)school.networkCheck=minimoak.network;
+    if(minimoak.bandMin!=null&&minimoak.bandDays!=null)school.scheduleCheck=minimoak.bandMin>=360&&minimoak.bandDays>=3?'yes':'no';
+    if(persist({...old,school,minimoak})){dirty=false;msg='Minimoen egiaztapenak gordeta. Ez da HIKUn aurkeztu.';paint();}
+   }catch(err){alert('Egiaztapenak ezin izan dira gorde: '+err.message);}
+   return;
+ }
  if(e.target.matches('[data-cycle-school]')){
    const f=new FormData(e.target), scheduleCheck=f.get('scheduleCheck'),networkCheck=f.get('networkCheck');
    if(![scheduleCheck,networkCheck].every(x=>['yes','no'].includes(x)))return;
@@ -5427,8 +5446,14 @@ root.addEventListener('submit',e=>{
 });
 root.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-min-band')){
+  const x=window.HeziMinimoak.all(S,E,summarize).data[term-1].band;
+  if(x.unresolved||!x.days){alert('Osatu edo kontrastatu ordutegia eta idatzi benetako datuak.');return;}
+  const f=b.closest('form');f.elements.bandMin.value=x.min;f.elements.bandDays.value=x.days;dirty=true;return;
+ }
  if(b.dataset.cycleStep){if(!leave())return;dirty=false;step=b.dataset.cycleStep;msg='';focus=`[data-cycle-step="${step}"]`;paint();return;}
  const id=b.dataset.cycleDo;
+ if(id==='min-open'||id==='min-back'){if(!leave())return;dirty=false;step=id==='min-open'?'min':'check';msg='';paint();return;}
  if(id==='tracking'||id==='pedagogy')return jump('track',id==='tracking'?'attendance':'pedagogy');
  if(['center','acts','schedule','summary'].includes(id))return jump(id);
  if(id==='approve'){

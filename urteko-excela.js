@@ -55,7 +55,7 @@ function tables(S,E,summarize){
   Ikasleak:[['Ikasle kodea','Maila']],
   Erabakiak:[['Hiruhilekoa','Jarduera','Erabakia','Doikuntza','Arduradun esleitua']],
   Egiaztapenak:[['Hiruhilekoa','Egiaztapena']],
-  Jarraibideak:[['Atala','Jarraibidea'],['Egilea','Hezilab · CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/'],['Erabilera','Tokiko esportazioa, unean gordetako datuen argazkia. Ez da babeskopia, ezta HIKUra igotzeko fitxategia ere.'],['Datuen babesa','Barne-erabilerarako bakarrik. Ikasleen izenik ez; kodeak eta testu libreko balizko datuak ez partekatu. Kanporako, erabili egiaztatutako CSV agregatua.'],['Irakasleak','Arduradunak esleipenetik datoz. Uneko tresnak ez ditu irakasleen benetako markak eta ordezkapenak modu bereizian gordetzen: esportazioak hutsik uzten ditu, ez ditu zenbatesten.'],['HIKU','0 jarduera zutabea hutsik dago tresnaren egiaztapena egin edo berritu behar denean. Gutxienez behin eta parte-hartze erregularra adierazle desberdinak dira.'],['Absentzia','Marka hutsak egiaztatzeke daude. Saio ezeztatuek ez dute ikasleen markarik sortzen.'],['Edizioa','Itsasargi fikziozko Excelaren atal berberak. Txosten honek uneko balioak deskargatzen ditu; Excelen egindako aldaketak ez dira tresnara itzultzen.'],['AA','AAk lagunduta · https://openai.com/']],
+  Jarraibideak:[['Atala','Jarraibidea'],['Egilea','Hezilab · CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/'],['Erabilera','Tokiko esportazioa, unean gordetako datuen argazkia. Ez da babeskopia, ezta HIKUra igotzeko fitxategia ere.'],['Datuen babesa','Barne-erabilerarako bakarrik. Ikasleen izenik ez; kodeak eta testu libreko balizko datuak ez partekatu. Kanporako, erabili egiaztatutako CSV agregatua.'],['Irakasleak','Arduradunak esleipenetik datoz. Uneko tresnak ez ditu irakasleen benetako markak eta ordezkapenak modu bereizian gordetzen: esportazioak hutsik uzten ditu, ez ditu zenbatesten.'],['HIKU','0 jarduera zutabea hutsik dago tresnaren egiaztapena egin edo berritu behar denean. Gutxienez behin eta parte-hartze erregularra adierazle desberdinak dira.'],['Absentzia','Marka hutsak egiaztatzeke daude. Saio ezeztatuek ez dute ikasleen markarik sortzen.'],['Edizioa','Itsasargi ereduaren atalak gehi ebazpeneko minimoak. Txosten honek uneko balioak deskargatzen ditu; Excelen egindako aldaketak ez dira tresnara itzultzen.'],['AA','AAk lagunduta · https://openai.com/']],
  };
  for(const x of st.students)t.Ikasleak.push([x.id,level(x.level)]);
  if(String(S.center.year).replace('–','-')==='2026-2027')t.Egutegia.push(...events);
@@ -92,6 +92,7 @@ function tables(S,E,summarize){
  }
  const all=E.stats(S,'all').levels.slice(0,4);
  t.Laburpena.push([S.center.name,S.center.code,S.center.year,'Ikasturte osoa',all.reduce((n,l)=>n+l.total,0),all.reduce((n,l)=>n+l.participants,0),totalSessions,totalHours,totalMissing,'Ez da HIKUren memoria ofiziala']);
+ if(window.HeziMinimoak)t.Minimoak=window.HeziMinimoak.xlsx(S,E,summarize);
  return t;
 }
 function download(S,E,summarize){
