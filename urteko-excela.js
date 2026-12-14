@@ -22,16 +22,30 @@ function column(i){let a='';for(i++;i;i=Math.floor((i-1)/26))a=String.fromCharCo
 function sheet(rows){const w=rows[0].length,cols=rows[0].map((x,i)=>`<col min="${i+1}" max="${i+1}" width="${/Oharra|Ebidentzia|Helburua|Balorazioa|Doikuntza|Jarraibidea|Erabakia|Egiaztapena/.test(x)?42:Math.max(14,Math.min(31,x.length+4))}" customWidth="1"/>`).join('');
  return xml+`<worksheet xmlns="${ns}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${cols}</cols><sheetData>`+rows.map((r,i)=>`<row r="${i+1}">`+r.map((v,j)=>{if(v===null||v===undefined||v==='')return '';const p=`r="${column(j)}${i+1}" s="${i===0?1:0}"`;return typeof v==='number'&&Number.isFinite(v)?`<c ${p}><v>${v}</v></c>`:`<c ${p} t="inlineStr"><is><t xml:space="preserve">${and(v)}</t></is></c>`;}).join('')+'</row>').join('')+`</sheetData><autoFilter ref="A1:${column(w-1)}${Math.max(1,rows.length)}"/></worksheet>`;
 }
-function workbook(data){
+function attendanceSheet(rows,{first,inputs}){
+ const last=rows.length,end=column(inputs+3);
+ const sheetRows=rows.map((r,i)=>{
+  const cells=i<first-1?r.length:Math.max(r.length,4+inputs);
+  return `<row r="${i+1}"${i<first-1?' ht="31" customHeight="1"':''}>`+Array.from({length:cells},(_,j)=>{
+   const v=r[j],ref=column(j)+(i+1),style=i<first-1?(i===0?1:3):i===first-1?1:j>=4&&v!=='—'?2:0;
+   return `<c r="${ref}" s="${style}"`+(v==null||v===''?'/>':typeof v==='number'?`><v>${v}</v></c>`:` t="inlineStr"><is><t xml:space="preserve">${and(v)}</t></is></c>`);
+  }).join('')+'</row>';
+ }).join('');
+ const merges=inputs>0?'<mergeCells count="4">'+[1,2,3,4].map(i=>`<mergeCell ref="B${i}:${end}${i}"/>`).join('')+'</mergeCells>':'';
+ // Column A is a stable machine key; the teacher sees dates and pupil codes only.
+ const shift=sheetRows.replace(/(<c r=")A([1-4])"/g,'$1B$2"');
+ return xml+`<worksheet xmlns="${ns}"><sheetViews><sheetView workbookViewId="0"><pane xSplit="4" ySplit="${first}" topLeftCell="E${first+1}" activePane="bottomRight" state="frozen"/><selection pane="bottomRight" activeCell="E${first+1}" sqref="E${first+1}"/></sheetView></sheetViews><cols><col min="1" max="1" width="12" hidden="1" customWidth="1"/><col min="2" max="2" width="19" customWidth="1"/><col min="3" max="4" width="15" customWidth="1"/><col min="5" max="${inputs+4}" width="13" customWidth="1"/></cols><sheetData>${shift}</sheetData>${merges}<dataValidations count="1"><dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="Marka okerra" error="Aukeratu P, A, L edo J." sqref="E${first+1}:${end}${last}"><formula1>"P,A,L,J"</formula1></dataValidation></dataValidations></worksheet>`;
+}
+function workbook(data,options={}){
  const sheets=Object.entries(data),rels=(a)=>xml+`<Relationships xmlns="${pkg}">${a.map(([id,type,target])=>`<Relationship Id="${id}" Type="${rel}/${type}" Target="${target}"/>`).join('')}</Relationships>`;
  const files=[
   ['[Content_Types].xml',xml+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>'],
   ['_rels/.rels',rels([['rId1','officeDocument','xl/workbook.xml']])],
-  ['xl/workbook.xml',xml+`<workbook xmlns="${ns}" xmlns:r="${rel}"><bookViews><workbookView/></bookViews><sheets>`+sheets.map(([name],i)=>`<sheet name="${and(name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>'],
+  ['xl/workbook.xml',xml+`<workbook xmlns="${ns}" xmlns:r="${rel}"><bookViews><workbookView/></bookViews><sheets>`+sheets.map(([name],i)=>`<sheet name="${and(name)}" sheetId="${i+1}" r:id="rId${i+1}"${options.attendance&&i===1?' state="hidden"':''}/>`).join('')+'</sheets></workbook>'],
   ['xl/_rels/workbook.xml.rels',rels([...sheets.map((_,i)=>[`rId${i+1}`,'worksheet',`worksheets/sheet${i+1}.xml`]),['style','styles','styles.xml']])],
-  ['xl/styles.xml',xml+`<styleSheet xmlns="${ns}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF235B66"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`]
+  ['xl/styles.xml',xml+`<styleSheet xmlns="${ns}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF235B66"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE3F1E9"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="3" borderId="0" xfId="0" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`]
  ];
- sheets.forEach(([,r],i)=>files.push([`xl/worksheets/sheet${i+1}.xml`,sheet(r)]));
+ sheets.forEach(([,r],i)=>files.push([`xl/worksheets/sheet${i+1}.xml`,options.attendance&&i===0?attendanceSheet(r,options):sheet(r)]));
  return zip(files);
 }
 const yrs=['1','2','3'],marks={P:'Bertaratua',L:'Berandu bertaratua',A:'Hutsegitea',J:'Hutsegite justifikatua'};
