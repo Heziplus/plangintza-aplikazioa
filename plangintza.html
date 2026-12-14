@@ -3537,8 +3537,8 @@ details.v45-track-card[open] summary::after{content:'⌃'}
   function installBackupTop(){
     const host=document.getElementById('topTools')||document.querySelector('.top .row');if(!host||document.getElementById('v55GlobalBackup'))return;
     const box=document.createElement('div');box.id='v55GlobalBackup';box.className='v55-global-backup';
-    box.innerHTML='<button class="secondary" type="button" onclick="v55BackupAll()">Babeskopia deskargatu</button><label class="secondary" style="cursor:pointer">Babeskopia kargatu<input type="file" accept=".json,application/json" onchange="v55RestoreAll(this)" style="display:none"></label>';
-    host.prepend(box);
+    box.innerHTML='<button class="secondary" type="button" onclick="v55BackupAll()">Babeskopia deskargatu</button><label class="secondary" style="cursor:pointer">Babeskopia kargatu<input type="file" accept=".json,application/json" onchange="v55RestoreAll(this)" style="display:none"></label><span id="heziBackupStamp" class="hezi-backup-stamp" role="status">JSON babeskopia: deskargatu eta gorde leku baimenduan.</span>';
+    host.prepend(box);window.heziBackupStamp69?.();
   }
 
   /* 2. Zentroen isolamendua: aldatu aurretik unekoa gorde; berria hutsik/aurrekoarekin kargatu */
@@ -4628,6 +4628,15 @@ function validateState69(value,expectedCode){
  }
  return d;
 }
+const backupStampKey69='heziBackupLastRequestV1';
+function updateBackupStamp69(at){
+ const el=document.getElementById('heziBackupStamp');
+ if(!el)return;
+ try{at=at||localStorage.getItem(backupStampKey69);}catch{}
+ const date=at&&new Date(at);
+ el.textContent=date&&Number.isFinite(date.valueOf())?'Azken JSON deskarga-eskaera: '+date.toLocaleString('eu-ES',{dateStyle:'short',timeStyle:'short'}):'Ez dago JSON deskarga-eskaerarik profil honetan.';
+}
+window.heziBackupStamp69=updateBackupStamp69;
 function backupAll69(){
  const centers=Object.create(null);
  // Oldest first; canonical V69 always wins over legacy records.
@@ -4642,6 +4651,8 @@ function backupAll69(){
  const payload={app:'HeziPlus',version:'6.9',scope:'all-centers',savedAt:new Date().toISOString(),currentCenter:String(S.center.code),centers};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}),a=document.createElement('a');
  a.href=URL.createObjectURL(blob);a.download='HeziPlus_babeskopia_osoa.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800);
+ try{localStorage.setItem(backupStampKey69,payload.savedAt);}catch{}
+ updateBackupStamp69(payload.savedAt);
 }
 function restoreAll69(input){
  const f=input?.files?.[0];if(!f)return;const reader=new FileReader();
@@ -4656,12 +4667,16 @@ function restoreAll69(input){
   }else{states=[validateState69(p.data||p)];code=String(states[0].center.code);}
   if(!states.length)throw new Error('Babeskopia hutsik dago.');
   const selected=states.find(st=>String(st.center.code)===code);if(!selected)throw new Error('Uneko zentroa ez dago babeskopian.');
+  const who=String(selected.center.name||code);
+  const warning='Babeskopia kargatu ('+who+' · '+states.length+' ikastetxe)?\n\nKopiako ikastetxeen tokiko datuak ordezka daitezke. Uneko lana gorde ez baduzu, sakatu Utzi eta deskargatu babeskopia lehenik.';
+  if(!window.confirm(warning))return;
   const entries=states.map(st=>[stateKey69(st),JSON.stringify(st)]);
   if(typeof KEY!=='undefined')entries.push([KEY,JSON.stringify(selected)]);
   writeStates69(entries);S=selected;window.render();alert('Babeskopia kargatu da.');
  }catch(e){console.error(e);alert('Ezin izan da babeskopia kargatu: '+e.message);}finally{input.value='';}};
  reader.onerror=()=>{alert('Ezin izan da babeskopia fitxategia irakurri.');input.value='';};reader.readAsText(f,'utf-8');
 }
+updateBackupStamp69();
 window.v55BackupAll=backupAll69;window.v44Backup=backupAll69;
 window.v55RestoreAll=restoreAll69;window.v44Restore=restoreAll69;
 const renderBefore69=window.render;
@@ -5163,7 +5178,7 @@ if(S?.view==='track')renderTrack70();
   window.v60DownloadFollowup=window.v60ImportFollowup=function(){alert('Jarraipenaren joan-etorri berria Bertaratzea · HIKU atalean dago. Deskargatu jarduerako Excela eta kargatu irakasleak beteta itzultzen duena.');go('attendance');};
   window.render();
 })();
-</script><style>#simple-app{font:16px/1.5 Calibri,'Segoe UI',sans-serif;color:#302b2d;max-width:none;margin:0;padding:0;box-sizing:border-box}#simple-app *{box-sizing:border-box}#simple-app h1{font:700 30px/1.2 'Century Gothic','Segoe UI',sans-serif;margin:8px 0 12px;color:#54283a}#simple-app h2{font-size:21px;margin:0 0 14px}#simple-app h3{font-size:18px;margin:0 0 8px}#simple-app p{margin:8px 0 16px}#simple-app button,#simple-app .filebtn{font:600 15px/1.3 inherit;border:1px solid #d4c6cc;border-radius:10px;padding:11px 16px;background:white;color:#54283a;cursor:pointer;display:inline-block;box-shadow:none}#simple-app button:hover{background:#f6e8ee}#simple-app .primary{background:#822849;color:white;border-color:#822849}#simple-app .primary:hover{background:#68213b}#simple-app input,#simple-app select,#simple-app textarea{font:inherit;padding:10px;border:1px solid #baadb3;border-radius:8px;background:white;color:#302b2d;width:100%;min-height:43px}#simple-app input[type=checkbox]{width:20px;min-height:20px;accent-color:#822849}#simple-app label{display:block;font-size:14px;font-weight:600;margin:0}#simple-app label>input,#simple-app label>select,#simple-app label>textarea{margin-top:5px}#simple-app .top,#simple-app .row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}#simple-app .brand{font-weight:800;font-size:25px;color:#822849}#simple-app .muted{color:#71646a;font-size:14px}#simple-app .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0}#simple-app .steps button{text-align:left;padding:17px}#simple-app .steps button[aria-current=step]{background:#822849;color:white}#simple-app .steps span{display:block;font-size:12px;font-weight:400;margin-top:3px}#simple-app .panel{background:white;border:1px solid #e5dce0;border-radius:16px;padding:24px;margin:18px 0}#simple-app .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}#simple-app .cardx{background:white;border:1px solid #e5dce0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}#simple-app .cardx button{margin-top:auto}#simple-app .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}#simple-app .totals{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}#simple-app .note{background:#fff4da;border-left:4px solid #dda944;padding:14px;border-radius:6px;margin:15px 0}#simple-app .ok{background:#e9f4ee;border-left-color:#438265}#simple-app table{width:100%;border-collapse:collapse;background:white}#simple-app th,#simple-app td{padding:12px 14px;text-align:left;border-bottom:1px solid #e7dfe2}#simple-app th{font-size:13px;background:#f5eff2;color:#6a344a}#simple-app .scroll{overflow:auto}#simple-app .metric{font-size:34px;font-weight:700;color:#822849}#simple-app .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#simple-app .savebar{position:sticky;bottom:0;padding:14px;background:#f6f4f2f5;border-top:1px solid #d4c6cc;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}#simple-app .members{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:380px;overflow:auto;margin:16px 0}#simple-app .members label{display:flex;align-items:center;gap:10px;padding:10px;background:#f7f4f5;border-radius:8px}#simple-app dialog{position:fixed;inset:0;border:0;border-radius:16px;max-width:850px;width:95%;max-height:90vh;padding:26px;box-shadow:0 16px 80px #0004}#simple-app dialog::backdrop{background:#2f202b88}#simple-app details{margin-top:18px}#simple-app summary{cursor:pointer;color:#71334d}#simple-app .badge{font-size:12px;border-radius:6px;padding:4px 8px;background:#f3e3e9;color:#71334d;display:inline-block}#simple-app .status{min-height:24px;margin:6px 0;color:#3b6c50}#simple-back{position:fixed;right:20px;bottom:20px;z-index:99999;padding:14px;background:#822849;color:white;border:0;border-radius:12px;cursor:pointer}body.hezi-simple #simple-back{display:none!important}@media(max-width:760px){#simple-app{padding:14px}.steps span{display:none!important}#simple-app .steps{gap:5px}#simple-app .steps button{padding:11px 7px;font-size:13px}#simple-app .cards,#simple-app .fields,#simple-app .members{grid-template-columns:1fr}#simple-app .totals{grid-template-columns:repeat(2,1fr)}#simple-app .panel{padding:16px}#simple-app h1{font-size:25px}}
+</script><style>.hezi-backup-stamp{flex:1 0 100%;font-size:11px;line-height:1.35;color:#40535c;margin:1px 0 2px}@media(max-width:650px){.hezi-backup-stamp{font-size:10px}} #simple-app{font:16px/1.5 Calibri,'Segoe UI',sans-serif;color:#302b2d;max-width:none;margin:0;padding:0;box-sizing:border-box}#simple-app *{box-sizing:border-box}#simple-app h1{font:700 30px/1.2 'Century Gothic','Segoe UI',sans-serif;margin:8px 0 12px;color:#54283a}#simple-app h2{font-size:21px;margin:0 0 14px}#simple-app h3{font-size:18px;margin:0 0 8px}#simple-app p{margin:8px 0 16px}#simple-app button,#simple-app .filebtn{font:600 15px/1.3 inherit;border:1px solid #d4c6cc;border-radius:10px;padding:11px 16px;background:white;color:#54283a;cursor:pointer;display:inline-block;box-shadow:none}#simple-app button:hover{background:#f6e8ee}#simple-app .primary{background:#822849;color:white;border-color:#822849}#simple-app .primary:hover{background:#68213b}#simple-app input,#simple-app select,#simple-app textarea{font:inherit;padding:10px;border:1px solid #baadb3;border-radius:8px;background:white;color:#302b2d;width:100%;min-height:43px}#simple-app input[type=checkbox]{width:20px;min-height:20px;accent-color:#822849}#simple-app label{display:block;font-size:14px;font-weight:600;margin:0}#simple-app label>input,#simple-app label>select,#simple-app label>textarea{margin-top:5px}#simple-app .top,#simple-app .row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}#simple-app .brand{font-weight:800;font-size:25px;color:#822849}#simple-app .muted{color:#71646a;font-size:14px}#simple-app .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0}#simple-app .steps button{text-align:left;padding:17px}#simple-app .steps button[aria-current=step]{background:#822849;color:white}#simple-app .steps span{display:block;font-size:12px;font-weight:400;margin-top:3px}#simple-app .panel{background:white;border:1px solid #e5dce0;border-radius:16px;padding:24px;margin:18px 0}#simple-app .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}#simple-app .cardx{background:white;border:1px solid #e5dce0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}#simple-app .cardx button{margin-top:auto}#simple-app .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}#simple-app .totals{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}#simple-app .note{background:#fff4da;border-left:4px solid #dda944;padding:14px;border-radius:6px;margin:15px 0}#simple-app .ok{background:#e9f4ee;border-left-color:#438265}#simple-app table{width:100%;border-collapse:collapse;background:white}#simple-app th,#simple-app td{padding:12px 14px;text-align:left;border-bottom:1px solid #e7dfe2}#simple-app th{font-size:13px;background:#f5eff2;color:#6a344a}#simple-app .scroll{overflow:auto}#simple-app .metric{font-size:34px;font-weight:700;color:#822849}#simple-app .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#simple-app .savebar{position:sticky;bottom:0;padding:14px;background:#f6f4f2f5;border-top:1px solid #d4c6cc;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}#simple-app .members{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:380px;overflow:auto;margin:16px 0}#simple-app .members label{display:flex;align-items:center;gap:10px;padding:10px;background:#f7f4f5;border-radius:8px}#simple-app dialog{position:fixed;inset:0;border:0;border-radius:16px;max-width:850px;width:95%;max-height:90vh;padding:26px;box-shadow:0 16px 80px #0004}#simple-app dialog::backdrop{background:#2f202b88}#simple-app details{margin-top:18px}#simple-app summary{cursor:pointer;color:#71334d}#simple-app .badge{font-size:12px;border-radius:6px;padding:4px 8px;background:#f3e3e9;color:#71334d;display:inline-block}#simple-app .status{min-height:24px;margin:6px 0;color:#3b6c50}#simple-back{position:fixed;right:20px;bottom:20px;z-index:99999;padding:14px;background:#822849;color:white;border:0;border-radius:12px;cursor:pointer}body.hezi-simple #simple-back{display:none!important}@media(max-width:760px){#simple-app{padding:14px}.steps span{display:none!important}#simple-app .steps{gap:5px}#simple-app .steps button{padding:11px 7px;font-size:13px}#simple-app .cards,#simple-app .fields,#simple-app .members{grid-template-columns:1fr}#simple-app .totals{grid-template-columns:repeat(2,1fr)}#simple-app .panel{padding:16px}#simple-app h1{font-size:25px}}
 
 #simple-app .status:empty{display:none}#simple-app .steps{margin:18px 0}#simple-app .panel{padding:18px;margin:12px 0}
 
@@ -5290,6 +5305,10 @@ const css=document.createElement('style');css.textContent=`
 #hezi-cycle h2,#hezi-cycle h3{margin:.25em 0;color:var(--hc-ink)}
 #hezi-cycle .hc-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #hezi-cycle .hc-top .hc-row{justify-content:space-between}
+#hezi-cycle .hc-next-focus{background:#e8f4ee;border:1px solid #aacbbc;border-left:5px solid #326c57;margin:14px 0 8px;padding:12px 14px;border-radius:9px;justify-content:space-between;align-items:center}
+#hezi-cycle .hc-next-focus p{margin:4px 0 0;color:#253c35;font-weight:650}
+#hezi-cycle .hc-next-focus small{color:#345c4e;font-size:12px;font-weight:750}
+
 #hezi-cycle .hc-tabs,#hezi-cycle .hc-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:15px 0}
 #hezi-cycle .hc-tabs button{text-align:left;padding:10px;background:#ddeef0;border:1px solid #b9d1d6;border-radius:9px;color:var(--hc-ink);overflow-wrap:anywhere}
 #hezi-cycle .hc-tabs button:nth-child(2){background:#ddece4}
@@ -5387,6 +5406,25 @@ function activityList(v){
  ${rows.length?tab(['Jarduera','Neurria','Orduak: plan / egin','Saioak','Marka hutsak'],rows.map(q=>[esc(q.name),esc(q.measure),(q.plannedHours===null?'—':n(q.plannedHours))+' / '+n(q.hours),n(q.sessions)+(q.cancelled?' · '+n(q.cancelled)+' egin gabe':''),n(q.missing)])):'<p>Ez dago baldintza horiek betetzen dituen jarduerarik.</p>'}
  </details>`;
 }
+function nextFocus(v,cur){
+ const missing=v.rows.find(x=>x.missing>0);
+ const draft=v.rows.find(x=>!x.current?.statement||!x.current?.decision);
+ let text,label,id,attr='';
+ if(!v.planned){text='Aldi honetan ez dago jarduera planifikaturik.';label='Ireki plangintza';id='next-plan';}
+ else if(missing){
+  text=n(v.totals.missing)+(v.totals.missing===1?' marka falta da':' marka falta dira')+' · '+missing.name;
+  label='Ireki jarduera';id='next-marks';attr=`data-activity="${esc(missing.id)}"`;
+ } else if(v.rows.some(x=>x.planned&&!x.ss.length)){
+  text='Berrikusi saioak egin diren eta erregistratu behar diren.';label='Ireki jarraipena';id='next-collect';
+ } else if(!cur){
+  text='Kontrastatu aldi honetako matrikula eta saioak.';label='Ireki egiaztapena';id='next-check';
+ } else if(draft){
+  text='Balorazioa edo jarraipen-erabakia falta da · '+draft.name;label='Ireki balorazioa';id='next-hiku';attr=`data-activity="${esc(draft.id)}"`;
+ } else {
+  text='Berrikusi gordetako balorazioak eta hurrengo plangintzarako doikuntzak.';label='Ikusi doikuntzak';id='next-next';
+ }
+ return `<section class="hc-row hc-next-focus" aria-label="Hurrengo ekintza"><div><small>Hurrengo ekintza · ${term}. hiruhilekoa</small><p>${esc(text)}</p></div>${btn(id,label,attr)}</section>`;
+}
 function paint(){
  root.classList.toggle('active',opened);if(!opened)return;
  document.querySelectorAll('main .view').forEach(x=>{if(x!==root)x.classList.remove('active');});
@@ -5394,7 +5432,7 @@ function paint(){
  let v;try{v=summarize(S,term)}catch(e){root.innerHTML=`<div class="hc-alert"><b>Datuak berrikusteko:</b> ${esc(e.message)}</div>${btn('center','Ikastetxeko datuak')}`;return;}
  const r=bucket(S,term),cur=!v.issues.length&&r.review?.fp===v.fp;
  const nums=[['Jarduera planifikatuak',v.planned],['Ordu planifikatuak',n(v.planHours)],['Egindako orduak',n(v.doneHours)],['Behin etorri direnak',v.totals.participants],['Marka bete gabeak',v.totals.missing]];
- root.innerHTML=`<header class="hc-top"><div class="hc-row"><div><h2>Hezi+ zikloa · BeAren lan-mahaia</h2><p>${esc(S.center.name||'Ikastetxea aukeratu')} · ${esc(S.center.year)}</p></div><label>Aldia<select data-cycle-term>${[1,2,3].map(x=>choose(String(x),x+'. hiruhilekoa',String(term))).join('')}</select></label><label>Lan-modua<select data-cycle-role>${choose('bea','BeA · ikuspegi orokorra',role)}${choose('teacher','Irakaslearentzako argibideak',role)}</select></label></div><p class="hc-muted">Tokiko laguntza-tresna. Ez du baimenik ezartzen, HIKUn bidaltzen edo familien mezurik igortzen. Datu fikziozkoekin probatu.</p></header><div role="status" class="hc-alert">${esc(msg)}</div>${role==='teacher'?`<section class="hc-panel"><h3>Irakaslearentzako argibideak</h3><p>Ireki BeAk emandako jarduerako .xlsx fitxa Excelen. Bete markak eta, behar baduzu, gehitu saioak beheko lerro hutsetan. Gorde .xlsx gisa eta itzuli BeAri ikastetxeak baimendutako kanaletik. Ez duzu laguntzaile honetan saiorik hasi behar.</p>${btn('tracking','BeA: jarduera-fitxa prestatu')}</section>`:`<nav class="hc-tabs" aria-label="Hezi+ zikloaren urratsak">${steps.map(([id,label,desc],i)=>`<button type="button" data-cycle-step="${id}" ${step===id?'aria-current="step"':''}><b>${i+1}. ${label}</b><small>${desc}</small></button>`).join('')}</nav><div class="hc-metrics">${nums.map(([label,value])=>`<div class="hc-kpi"><b>${value}</b>${label}</div>`).join('')}</div>
+ root.innerHTML=`<header class="hc-top"><div class="hc-row"><div><h2>Hezi+ zikloa · BeAren lan-mahaia</h2><p>${esc(S.center.name||'Ikastetxea aukeratu')} · ${esc(S.center.year)}</p></div><label>Aldia<select data-cycle-term>${[1,2,3].map(x=>choose(String(x),x+'. hiruhilekoa',String(term))).join('')}</select></label><label>Lan-modua<select data-cycle-role>${choose('bea','BeA · ikuspegi orokorra',role)}${choose('teacher','Irakaslearentzako argibideak',role)}</select></label></div><p class="hc-muted">Tokiko laguntza-tresna. Ez du baimenik ezartzen, HIKUn bidaltzen edo familien mezurik igortzen. Datu fikziozkoekin probatu.</p></header><div role="status" class="hc-alert">${esc(msg)}</div>${role==='teacher'?`<section class="hc-panel"><h3>Irakaslearentzako argibideak</h3><p>Ireki BeAk emandako jarduerako .xlsx fitxa Excelen. Bete markak eta, behar baduzu, gehitu saioak beheko lerro hutsetan. Gorde .xlsx gisa eta itzuli BeAri ikastetxeak baimendutako kanaletik. Ez duzu laguntzaile honetan saiorik hasi behar.</p>${btn('tracking','BeA: jarduera-fitxa prestatu')}</section>`:`${nextFocus(v,cur)}<nav class="hc-tabs" aria-label="Hezi+ zikloaren urratsak">${steps.map(([id,label,desc],i)=>`<button type="button" data-cycle-step="${id}" ${step===id?'aria-current="step"':''}><b>${i+1}. ${label}</b><small>${desc}</small></button>`).join('')}</nav><div class="hc-metrics">${nums.map(([label,value])=>`<div class="hc-kpi"><b>${value}</b>${label}</div>`).join('')}</div>
  <section class="hc-panel">${panel(v,r,cur)}</section>${v.rows.length?activityList(v):''}`}
  <footer>Egilea: Hezilab · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · <a href="${guide}#page=15" target="_blank" rel="noopener">Kudeaketa-gida, 6–8</a> · <a href="${res}#page=11" target="_blank" rel="noopener">Ebazpena, 11. artikulua</a></footer>`;
  if(focus){root.querySelector(focus)?.focus();focus='';}
@@ -5463,6 +5501,26 @@ root.addEventListener('click',e=>{
  }
  if(b.dataset.cycleStep){if(!leave())return;dirty=false;step=b.dataset.cycleStep;msg='';focus=`[data-cycle-step="${step}"]`;paint();return;}
  const id=b.dataset.cycleDo;
+ if(id==='next-marks'){
+  const activityId=b.dataset.activity;
+  const row=summarize(S,term).rows.find(q=>q.id===activityId);
+  const session=row?.ss.find(x=>!x.cancelled&&x.studentIds.some(ik=>!x.marks[ik]));
+  jump('track','attendance');
+  if(!opened&&S.view==='track'){
+   [...document.querySelectorAll('#simple-app [data-open]')].find(x=>x.dataset.open===activityId)?.click();
+   const picker=document.getElementById('session-pick');
+   if(session&&[...(picker?.options||[])].some(x=>x.value===session.id)){
+    picker.value=session.id;picker.dispatchEvent(new Event('change'));
+   }
+   document.querySelector('#simple-app h1')?.scrollIntoView({block:'start'});
+  }
+  return;
+ }
+ if(['next-plan','next-collect','next-check','next-hiku','next-next'].includes(id)){
+  if(!leave())return;dirty=false;step=id.slice(5);msg='';
+  if(step==='hiku'&&b.dataset.activity)draftId=b.dataset.activity;
+  focus=`[data-cycle-step="${step}"]`;paint();return;
+ }
  if(id==='min-open'||id==='min-back'){if(!leave())return;dirty=false;step=id==='min-open'?'min':'check';msg='';paint();return;}
  if(id==='tracking'||id==='pedagogy')return jump('track',id==='tracking'?'attendance':'pedagogy');
  if(['center','acts','schedule','summary'].includes(id))return jump(id);
