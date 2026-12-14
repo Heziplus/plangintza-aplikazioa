@@ -19,8 +19,17 @@ function zip(files) {
 }
 const xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships';
 function column(i){let a='';for(i++;i;i=Math.floor((i-1)/26))a=String.fromCharCode(65+(i-1)%26)+a;return a;}
-function sheet(rows){const w=rows[0].length,cols=rows[0].map((x,i)=>`<col min="${i+1}" max="${i+1}" width="${/Oharra|Ebidentzia|Helburua|Balorazioa|Doikuntza|Jarraibidea|Erabakia|Egiaztapena/.test(x)?42:Math.max(14,Math.min(31,x.length+4))}" customWidth="1"/>`).join('');
- return xml+`<worksheet xmlns="${ns}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${cols}</cols><sheetData>`+rows.map((r,i)=>`<row r="${i+1}">`+r.map((v,j)=>{if(v===null||v===undefined||v==='')return '';const p=`r="${column(j)}${i+1}" s="${i===0?1:0}"`;return typeof v==='number'&&Number.isFinite(v)?`<c ${p}><v>${v}</v></c>`:`<c ${p} t="inlineStr"><is><t xml:space="preserve">${and(v)}</t></is></c>`;}).join('')+'</row>').join('')+`</sheetData><autoFilter ref="A1:${column(w-1)}${Math.max(1,rows.length)}"/></worksheet>`;
+function sheet(rows,opt={}){
+ const w=rows[0].length,cols=rows[0].map((x,i)=>`<col min="${i+1}" max="${i+1}" width="${opt.widths?.[i]??(/Oharra|Ebidentzia|Helburua|Balorazioa|Doikuntza|Jarraibidea|Erabakia|Egiaztapena/.test(x)?42:Math.max(14,Math.min(31,x.length+4)))}" customWidth="1"/>`).join('');
+ return xml+`<worksheet xmlns="${ns}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${cols}</cols><sheetData>`+rows.map((r,i)=>{
+  const tall=opt.wrap&&i>0&&r.some((v,j)=>typeof v==='string'&&v.length>(opt.widths?.[j]??42));
+  return `<row r="${i+1}"${opt.wrap?(i===0?' ht="26" customHeight="1"':tall?' ht="34" customHeight="1"':''):''}>`+r.map((v,j)=>{
+   if(v===null||v===undefined||v==='')return '';
+   const style=i===0?1:opt.total&&i===rows.length-1?2:opt.wrap?3:0;
+   const p=`r="${column(j)}${i+1}" s="${style}"`;
+   return typeof v==='number'&&Number.isFinite(v)?`<c ${p}><v>${v}</v></c>`:`<c ${p} t="inlineStr"><is><t xml:space="preserve">${and(v)}</t></is></c>`;
+  }).join('')+'</row>';
+ }).join('')+`</sheetData>${opt.filter===false?'':`<autoFilter ref="A1:${column(w-1)}${Math.max(1,rows.length-(opt.total?1:0))}"/>`}</worksheet>`;
 }
 function attendanceSheet(rows,{first,inputs}){
  const last=rows.length,end=column(inputs+3);
@@ -45,7 +54,7 @@ function workbook(data,options={}){
   ['xl/_rels/workbook.xml.rels',rels([...sheets.map((_,i)=>[`rId${i+1}`,'worksheet',`worksheets/sheet${i+1}.xml`]),['style','styles','styles.xml']])],
   ['xl/styles.xml',xml+`<styleSheet xmlns="${ns}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF235B66"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE3F1E9"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="3" borderId="0" xfId="0" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`]
  ];
- sheets.forEach(([,r],i)=>files.push([`xl/worksheets/sheet${i+1}.xml`,options.attendance&&i===0?attendanceSheet(r,options):sheet(r)]));
+ sheets.forEach(([name,r],i)=>files.push([`xl/worksheets/sheet${i+1}.xml`,options.attendance&&i===0?attendanceSheet(r,options):sheet(r,options.report?.[name]||{})]));
  return zip(files);
 }
 const yrs=['1','2','3'],marks={P:'Bertaratua',L:'Berandu bertaratua',A:'Hutsegitea',J:'Hutsegite justifikatua'};
@@ -109,10 +118,37 @@ function tables(S,E,summarize){
  if(window.HeziMinimoak)t.Minimoak=window.HeziMinimoak.xlsx(S,E,summarize);
  return t;
 }
+// Konputoa: aggregated local figures, not the official HIKU submission.
+function hikuWorkbook(S,E,term){
+ const d=E.stats(S,term), totals=d.levels.reduce((sum,r)=>sum+r.total,0);
+ const period=String(term)==='all'?'Ikasturte osoa':term+'. hiruhilekoa';
+ const data={
+  Laburpena:[['HIKUrako barne-laburpena','Balioa'],['Ikastetxea',S.center.name],['Ikastetxearen kodea',S.center.code],
+   ['Ikasturtea',S.center.year],['Aldia',period],['Ikasleak guztira',totals],['Parte hartu duten ikasle bakarrak',d.participants],
+   ['Parte-hartzerik erregistratu gabe',d.nonparticipants],['Bete gabeko bertaratze-markak',d.missing],
+   ['Egoera','Behin-behinekoa. Egiaztatu saioak eta markak HIKUn eskuz sartu aurretik.'],
+   ['Nola zenbatu da?','Ikasle bakoitza behin zenbatzen da hautatutako aldian, gutxienez P edo L marka bat badu.'],
+   ['Kontuan hartu','Marka hutsak ez dira hutsegiteak. Ez da %70eko bertaratze erregularraren kalkulua.'],
+   ['Egilea','Hezilab · AAk lagunduta · CC BY-NC-SA 4.0'],['Lizentzia','https://creativecommons.org/licenses/by-nc-sa/4.0/']],
+  Mailaka:[['Maila','Ikasleak guztira','Parte hartu dute','Parte-hartzerik erregistratu gabe'],...d.levels.map(x=>[level(x.level),x.total,x.participants,x.nonparticipants]),['GUZTIRA',totals,d.participants,d.nonparticipants]],
+  Jardueraka:[['Jarduera','Kodea','Ikasle bakarrak','Egindako saioak','Egindako orduak','Marka hutsak'],...d.activities.map(x=>[x.name,x.id,x.participants,x.sessions,Math.round(x.hours*100)/100,x.missing])]
+ };
+ return workbook(data,{report:{
+  Laburpena:{widths:[39,86],wrap:true,filter:false},
+  Mailaka:{widths:[21,21,21,39],wrap:true,total:true},
+  Jardueraka:{widths:[54,18,19,19,19,16],wrap:true}
+ }});
+}
+function hikuDownload(S,E,term){
+ const blob=hikuWorkbook(S,E,term),url=URL.createObjectURL(blob),a=document.createElement('a');
+ const code=String(S.center.code||'ikastetxea').replace(/[^\w-]/g,'');
+ a.href=url;a.download='HeziPlus-'+code+'-HIKU-'+(String(term)==='all'?'ikasturtea':term+'H')+'.xlsx';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);
+}
 function download(S,E,summarize){
  const blob=workbook(tables(S,E,summarize)), url=URL.createObjectURL(blob), a=document.createElement('a');
  a.href=url;a.download='HeziPlus-'+String(S.center.code||'ikastetxea').replace(/[^\w-]/g,'')+'-urteko-jarraipena.xlsx';
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);
 }
-Object.defineProperty(window,'HeziUrtekoExcel',{value:Object.freeze({tables,workbook,download}),configurable:false});
+Object.defineProperty(window,'HeziUrtekoExcel',{value:Object.freeze({tables,workbook,download,hikuWorkbook,hikuDownload}),configurable:false});
 })();
