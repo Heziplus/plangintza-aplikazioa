@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Hezilab">
+<title>Galdetegiak eta ebidentziak · Hezi+</title>
+<style>
+:root{color-scheme:light;--ink:#203038;--muted:#52636a;--wine:#801c42;--dark:#5f1232;--rose:#f9edf1;--teal:#165c5a;--mint:#e8f4ef;--line:#d7dfdc;--paper:#fff;--bg:#f4f6f5;--focus:#116cc2}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.48 'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit;max-width:100%;min-width:0}
+button,.btn{border:1px solid #cdd7d5;background:#fff;border-radius:9px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;padding:9px 14px;min-height:40px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.35;text-align:center}
+button:hover,.btn:hover{border-color:var(--teal);color:var(--teal);background:#f3f9f7}
+button.main{background:var(--wine);border-color:var(--wine);color:white}
+button.main:hover{background:var(--dark)}
+button.alt{background:var(--teal);color:white;border-color:var(--teal)}
+button.plain{border-color:transparent;background:transparent;color:var(--wine);padding:6px 9px}
+button:disabled{opacity:.5;cursor:default}
+button svg{width:17px;height:17px;flex-shrink:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+input,select,textarea{width:100%;border:1px solid #bdcbc8;border-radius:8px;padding:9px 11px;background:white;min-height:42px}
+textarea{display:block;resize:vertical;min-height:62px;line-height:1.45}
+select{padding-right:24px;text-overflow:ellipsis}
+input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--teal);flex-shrink:0}
+label>span,.label{display:block;font-weight:650;font-size:13px;margin:0 0 5px}
+label,form,div,section,article,aside,main{min-width:0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(22px,3.8vw,30px);letter-spacing:-.7px;line-height:1.16;font-weight:700}
+h2{font-size:19px;letter-spacing:-.35px;line-height:1.3}
+h3{font-size:16px;line-height:1.35}
+small,.small,footer{font-size:13px;line-height:1.5;color:var(--muted)}
+a{color:var(--teal)}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,100%);margin:auto;padding:0 28px}
+.head{background:white;border-bottom:1px solid var(--line)}
+.head .wrap{padding-top:17px;padding-bottom:16px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.brand{font-size:24px;color:var(--wine);font-weight:780;letter-spacing:-1px}
+.pill{display:inline-block;font-size:12px;padding:4px 9px;font-weight:650;color:var(--teal);background:var(--mint);border-radius:8px}
+.top{padding:24px 0 17px}
+.top p{margin-top:5px;color:var(--muted);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#e6ebe9;padding:4px;border-radius:13px;margin-bottom:20px}
+.steps button{border:0;background:transparent;gap:8px;color:#40565b}
+.steps button[aria-current]{background:white;color:var(--wine);box-shadow:0 1px 5px #2132390d}
+.num{font-size:13px;border-radius:100%;line-height:24px;min-width:24px;background:#d7e1df;color:#384f55;font-weight:700;text-align:center}
+[aria-current] .num,.qnum{background:var(--wine);color:white}
+.grid{display:grid;grid-template-columns:minmax(310px,38fr) minmax(0,62fr);align-items:start;gap:18px}
+.cols,.twos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stack{display:grid;gap:15px}
+.panel{padding:21px;border-radius:15px;background:white;border:1px solid var(--line);box-shadow:0 2px 6px #1c3e3a04}
+.slim{padding:15px}
+.note{background:var(--mint);color:#244e4b;padding:13px 15px;border-radius:10px;font-size:14px}
+.note b{font-weight:650}
+.soft{background:#f3f6f5;color:#354b50}
+.rose{background:var(--rose);color:var(--dark)}
+.rule{border-top:1px solid var(--line);padding-top:15px}
+.stepTitle{font-weight:700;font-size:12px;letter-spacing:.6px;color:var(--teal);text-transform:uppercase}
+.q{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:9px}
+.qhead{display:grid;align-items:center;grid-template-columns:auto minmax(100px,1fr) auto;gap:9px}
+.qhead select{font-size:14px;min-height:36px;padding:6px 8px;max-width:255px}
+.qnum{display:inline-grid;place-items:center;align-self:center;border-radius:7px;font-size:13px;min-width:29px;height:28px;font-weight:650}
+.qhead button{font-size:13px;min-height:35px}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{font-size:14px;cursor:pointer;color:var(--teal);font-weight:650}
+details[open]>summary{margin-bottom:13px}
+h2:focus{outline:none}
+.preview{display:block;border:1px solid var(--line);width:100%;height:650px;border-radius:12px;background:white}
+footer{padding:24px 0 32px;text-align:center}
+dialog{padding:22px;border:1px solid var(--line);border-radius:15px;max-width:min(620px,95vw);width:100%;max-height:90dvh;color:var(--ink)}
+dialog::backdrop{background:#12232a70}
+#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#183840;color:white;padding:13px 20px;box-shadow:0 4px 18px #12232a28;border-radius:12px;width:max-content;max-width:94%;z-index:5;font-size:14px}
+#toast.error{background:var(--dark)}
+#storehint{font-size:12px;color:var(--muted);margin:0 auto 0 3px}
+.mini{font-size:13px;min-height:34px;padding:7px 10px}
+.metric{font-size:30px;font-weight:680;line-height:1.2;color:var(--teal);letter-spacing:-.6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats>div{background:var(--bg);border-radius:12px;padding:13px}
+.tick{display:flex;align-items:center;gap:7px;font-size:14px}
+.answer{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px}
+.judge{padding:10px;background:var(--bg);border-radius:9px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.judge select{width:auto;margin-left:auto}
+ol,ul{margin:0;padding-left:22px}
+li+li{margin-top:6px}
+.mono{font:13px/1.5 ui-monospace,monospace;white-space:pre}
+.footbuttons{display:flex;justify-content:flex-end;align-items:center;gap:9px;flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.wrap{max-width:680px;padding:0 18px}.panel{padding:17px}.grid,.stack{gap:14px}.top{padding:18px 0 15px}.steps{margin-bottom:14px}.preview{height:560px}}
+@media(max-width:560px){body{font-size:14px}.wrap{padding:0 11px}.row{gap:7px}.panel{padding:14px}.head .wrap{padding-top:10px;padding-bottom:10px}.brand{font-size:22px}#storehint{display:none}.steps button{font-size:13px;padding:8px 3px;flex-direction:column;gap:3px}.steps .num{font-size:12px;min-width:21px;line-height:21px}.steps{gap:2px}.twos{grid-template-columns:1fr}button,.btn{padding:9px 11px}.stats{gap:6px}.stats>div{padding:9px}.stats small{font-size:11px}.metric{font-size:24px}input,textarea,select{font-size:16px}.qhead select{max-width:100%}.qhead{gap:6px}.footbuttons button.main{width:100%}.head .row>button{padding:7px;font-size:13px}.top .pill{font-size:11px}}
+.plot{display:grid;gap:6px}.plot h3{margin-bottom:4px;font-size:14px}.barrow{display:grid;align-items:center;grid-template-columns:104px auto minmax(20px,max-content);gap:10px;font-size:13px;font-variant-numeric:tabular-nums}.rail{border-radius:8px;overflow:hidden;height:9px;background:#eff2f1}.rail>div{height:100%;border-radius:8px}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="head"><div class="wrap row"><span class="brand">Hezi+</span><span id="storehint"></span><button data-a="library">Nire galdetegiak</button><button data-a="new" class="main">＋ Berria</button><button data-a="exit" id="exit" hidden>Itxi</button></div></header>
+<main class="wrap">
+<div class="top row between"><div><h1>Galdetegiak eta ebidentziak</h1><p id="subtitle">Lorpen-adierazletik galderetara eta taldearen baloraziora.</p></div><span class="pill" id="context"></span></div>
+<nav aria-label="Urratsak" class="steps"><button data-a="edit"><span class="num">1</span>Prestatu</button><button data-a="share"><span class="num">2</span>Partekatu</button><button data-a="results"><span class="num">3</span>Emaitzak</button></nav>
+<div id="screen"></div>
+<footer>Hezilab · Hezi+ laguntza-tresna · CC BY-NC-SA 4.0 · AAk lagunduta<br>Ikastetxeak baimendutako kanalak erabili. Lan hau ez da automatikoki HIKUra bidaltzen.</footer>
+</main>
+<dialog id="dialog" aria-labelledby="modalName"></dialog>
+<div id="toast" role="status" hidden></div></div>
+<script>
+/* Hezi+ · Hezilab · CC BY-NC-SA 4.0 · Irakasleak berrikusteko proposamenak */
+(function (root) {
+  'use strict';
+
+  // Keep the order of GOALS45. A goal number is zero-based everywhere here.
+  const goals = Object.freeze([
+    'Oinarrizko konpetentziak indartzea.',
+    'Eskola-emaitzen hobekuntza sustatzea.',
+    'Hezkuntza-eskaintza zabaltzea eta aberastea.',
+    'Ikasleen parte-hartzea eta lotura indartzea.',
+    'Bizikidetza positiboa eta talde-lana sustatzea.',
+    'Arrakalak murriztea.',
+    'Euskararen erabilera sustatzea.',
+    'Ikasleen autonomia garatzea.'
+  ]);
+  const byGoal = ['skill', 'results', 'offer', 'participation', 'team', 'gap', 'basque', 'autonomy'];
+  const kinds = ['task', 'observe', 'self', 'family', 'record'];
+  const scale = text => ({ text, type: 'scale' });
+  const form = (kind, intro, questions, rubric, tip) => ({
+    kind, intro, questions: questions.map(q => typeof q === 'string' ? { text: q, type: 'open' } : { ...q }),
+    rubric, tip
+  });
+
+  // Use only the text to select a template. Never insert a planning note, a
+  // person's name or an unreviewed passage into a questionnaire for a student.
+  function topicOf(value) {
+    const text = String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const patterns = [
+      ['gap', /arrakal|desberdintasun|bi talde.{0,30}(?:aldea|tartea)|brecha/],
+      ['implementation', /planifikatutako saio|aurreikusitako saio|sarbide[ -]?neurri|berrikuntza metodologiko|koordinazio[ -]?ekintza/],
+      ['participation', /aurreikusitako parte[ -]?hartze|bertaratze[ -]?tasa/],
+      ['transfer', /ikasitakoa beste|beste (?:testuinguru|egoera).{0,32}aplika|transferentzia/],
+      ['product', /azken produkt|prototipo|gidoia|ekoizpen|informazio[ -]?testu|3 elementu egoki/],
+      ['family', /famili|guraso|etxekoek/],
+      ['belonging', /kide senti|kide izate|kidetasun|pertenentzia|pertenencia/],
+      ['motivation', /motib|interes[a -]|jakin-min|gogoz|gustura|disfruta|asebetet|gogobet|satisfac/],
+      ['turn', /txand|hitza (?:hart|ema)|elkarri entzu|turno de palabra/],
+      ['results', /eskola[ -]?emait|gainditze|kalifikazio|nota[ -]|emaitza akademiko|rendimiento|resultados escolares/],
+      ['offer', /eskaintza.{0,28}(?:zabal|aberas|finka)|aurreko eskaintzan|esperientzia (?:berri|esanguratsu)|enriqueci/],
+      ['autonomy', /autonom|bere (?:lana|ikas\w*) .{0,15}(?:urrats|antolat|planifika)|bere kabuz|ikasteko estrateg|autorregula|laguntzarik gabe|agenda.{0,16}helburu/],
+      ['reading', /irakur|ulermen|testu(?:aren|ko|[ -]froga| desberdin)|ideia nagusi|ondorio.{0,20}pasarte|lectura|comprension lectora/],
+      ['math', /matem|ebazpen[ -]?estrateg|(?:ebaz|ebat|arrazoit).{0,24}estrateg|estrateg.{0,28}(?:arrazoit|justifika)|problem|kalkulu|zenbak|razonamiento/],
+      ['basque', /euskar|euskera|mintzaprak|ahozko erabilera/],
+      ['team', /bizikidet|talde[ -]?lan|lankidet|elkarlan|elkarrizketa|gatazk|kooperat|convivencia|trabajo en equipo/],
+      ['participation', /parte[ -]?hartz(?:e|aile(?:en)? (?:kopuru|tasa))|bertaratz|asistentzi|atxikimendu|eskolarekiko lotura|participaci|asistencia/],
+      ['skill', /konpetentzi|gaitasun|competencia/]
+    ];
+    const match = patterns.find(([, pattern]) => pattern.test(text));
+    return match && match[0];
+  }
+
+  // Primary instruments. Intro and items are respondent-facing. Criteria and
+  // interpretation notes are for staff, including when a rating is unsuitable.
+  const bank = {
+    math: form('task',
+      'Igerilekuan bi tarifa daude. A tarifan, 4 € ordaintzen dira sarrerako. B tarifan, 10 € ordaintzen dira behin bakarrik, eta beste 2 € sarrerako.',
+      [
+        'Zazpi aldiz joatekotan, zein tarifa aukeratuko zenuke? Erakutsi nola alderatu dituzun kostuak.',
+        'Zergatik balio du zure estrategiak bi tarifak alderatzeko?',
+        'Hiru aldiz bakarrik joango bazina, erabaki bera hartuko zenuke? Arrazoitu.'
+      ],
+      'Bi kostu osoak alderatzen ditu eta kuota finkoak erabakian duen eragina azaltzen du. Zazpi bisitatan B da merkeena (24 € eta 28 €). Hirutan, A (12 € eta 16 €).',
+      'Onartu taula, marrazkia, kalkulua edo azalpen arrazoitua. Amaieran erabili antzeko beste egoera bat eta irizpide bera.'),
+    reading: form('task',
+      'Liburutegia lehen laurak arte egoten zen zabalik. Orain seietan ixten dute. Entrenamendutik irtendakoan, ikasle batzuek han egiten dituzte etxeko lanak. Beste batzuek, berriz, arratsaldeko irakurketa klubean parte har dezakete orain.',
+      [
+        'Zein da testuaren ideia nagusia? Azaldu zure hitzekin esaldi batean.',
+        'Aukeratu ideia hori babesten duten bi xehetasun.',
+        'Nola lotzen da xehetasun bakoitza ideia nagusiarekin?'
+      ],
+      'Ordutegi zabalagoak liburutegia erabiltzeko aukera berriak ekarri dituela azaltzen du. Bi adibideek ideia hori nola babesten duten egiaztatu.',
+      'Erabili antzeko luzera eta zailtasuna duen beste testu bat amaieran. Bereizi ideia nagusia identifikatzea eta testuko frogekin justifikatzea.'),
+    turn: form('observe',
+      'Bikotean, bi ikaslek irteera baterako jarduerak adostuko dituzte. Behatu ikasle berak hitza hartzeko dituen hiru aukera.',
+      [
+        'Hiru aukeretatik zenbatetan utzi dio hitz egiten amaitzen solaskideari?',
+        'Biak batera hasi badira, nola itzuli dio hitza besteari? Halakorik gertatu ez bada, adierazi.',
+        'Zer jokabide zehatz ikusi duzu?'
+      ],
+      'Hiru aukeretan txanda errespetatu du edo, batera hastean, hitza itzuli dio solaskideari. Aukera gutxiago behatu badira, utzi ebaluatu gabe.',
+      'Erabili antzeko iraupeneko bi elkarrizketa eta behaketa-irizpide berak. Utzi izenak eta elkarrizketaren xehetasun pertsonalak kanpoan.'),
+    autonomy: form('observe',
+      'Eman ikasleari hainbat urratsetan egin beharreko ataza bat. Utzi erabakiak hartzeko denbora eta mantendu adostutako irisgarritasun-laguntzak.',
+      [
+        'Nola antolatu ditu urratsak hasi aurretik?',
+        'Zer egin du oztopo bat aurkitu duenean? Oztoporik egon ez bada, hala adierazi.',
+        'Nola egiaztatu du emaitza? Zein urratsetan behar izan du irakaslearen jarraibide zuzena?'
+      ],
+      'Bere kabuz planifikatu eta emaitza egiaztatu ditu. Oztopoa izan badu, estrategia aldatu edo laguntza zehatza eskatu du.',
+      'Hasieran eta amaieran konparatu antzeko atazak. Bereizi ikasleak berak eskatutako laguntza eta helduak urratsez urrats gidatu behar izatea.'),
+    team: form('observe',
+      'Behatu taldeak bi proposamenen artean erabaki bateratua hartzen duen bitartean. Jaso ikusitako jokabideak.',
+      [
+        'Nola jaso du ikasleak beste kide baten proposamena?',
+        'Zer ekarpen egin du bi aukerak alderatzeko?',
+        'Nola lagundu du taldeak erabaki partekatua hartzen?'
+      ],
+      'Beste kide baten ideia aintzat hartu eta erabaki partekatua lortzeko ekarpen zehatza egin du. Parte hartzeko aukerarik izan ez badu, utzi ebaluatu gabe.',
+      'Antolatu antzeko talde-lana hasieran eta amaieran. Jaso jokabide bera bi uneetan, behatzaileek aldez aurretik adostutako irizpidearekin.'),
+    basque: form('observe',
+      'Behatu talde txikiko jarduera batean ikasleak solaskideekin dituen lehen bost esku-hartzeak.',
+      [
+        'Zenbat esku-hartze behatu dituzu guztira?',
+        'Horietatik zenbat egin ditu euskaraz, taldeak adostutako irizpidearen arabera?',
+        'Zein egoeratan hartu du hitza euskaraz bere ekimenez?'
+      ],
+      'Adostu erabilera-atalasea hasi aurretik, adibidez bostetik lau euskaraz. Bost aukera baino gutxiago badaude, osatu behaketa beste saio batean.',
+      'Adostu hizkuntza-aldaketak nola zenbatu. Alderatu testuinguru baliokideetan euskaraz egindako esku-hartzeen proportzioa.'),
+    motivation: form('self',
+      'Pentsatu jarduera honetako azken bi saioetan. Adierazi zenbateraino zauden ados esaldi bakoitzarekin.',
+      [
+        scale('Saioetan zerbait berria ikasteko gogoa izan dut.'),
+        scale('Zailtasun bat aurkitu dudanean, saiatzen jarraitzeko gogoa izan dut.'),
+        scale('Antzeko beste jarduera batean parte hartu nahiko nuke.'),
+        'Zer mantenduko edo aldatuko zenuke hurrengo saioan?'
+      ],
+      'Aztertu item bakoitzean 3 edo 4 aukeratu dutenen proportzioa. Finkatu aurrez zein item eta zein helburu erabiliko dituzuen.',
+      'Alderatu lehen bi saioak eta azken biak. Erantzunek motibazioari buruzko pertzepzioa jasotzen dute. Egiaztatu parte-hartzea bertaratzeekin.'),
+    family: form('family',
+      'Pentsatu jarduera honi buruz jaso duzuen informazioan eta etxean antzeman duzuen horretan. Erantzun zuen esperientziatik, izenik eman gabe.',
+      [
+        scale('Argi izan dugu jardueraren helburua.'),
+        scale('Gure iritzia emateko aukera izan dugu.'),
+        scale('Oro har, gustura gaude jarduerarekin.'),
+        'Zer aldaketa zehatz proposatuko zenukete hurrengo aldirako?'
+      ],
+      'Gogobetetasuna neurtzeko, erabili hirugarren itema. Kalkulatu 3 edo 4 markatu duten familien ehunekoa, itema erantzun dutenen artean.',
+      'Jaso erantzun-tasa ere. Alderatu epe baliokideak. Familien iritzia osatu ikasleen lanekin edo behaketekin.'),
+    belonging: form('self',
+      'Pentsatu taldean egin dituzuen azken bi saioetan. Adierazi zenbateraino zauden ados esaldi bakoitzarekin.',
+      [
+        scale('Taldeko kide sentitu naiz.'),
+        scale('Nire ekarpenak kontuan hartu dituzte.'),
+        'Zer egin genezake taldeko kide guztiek hitza izan dezaten?'
+      ],
+      'Aztertu lehen itemean 3 edo 4 aukeratu dutenen proportzioa. Erabili bigarren itema eta proposamenak emaitza interpretatzeko.',
+      'Errepikatu galderak amaieran. Aztertu taldearen bilakaera eta erantzun-tasa. Bertaratzeak bakarrik ez du kidetasun-sentimendua neurtzen.'),
+    transfer: form('task',
+      'Pentsatu jarduera honetan ikasi duzun metodo batean. Erabili beste egoera bat konpontzeko.',
+      [
+        'Zer metodo ikasi duzu eta zertarako erabili zenuen lehen?',
+        'Zein da egoera berria? Erakutsi nola erabili duzun metodoa oraingoan.',
+        'Zer egokitu behar izan duzu? Nola dakizu egokitzapenak funtzionatu duela?'
+      ],
+      'Ikasitako metodoa beste egoera batean erabili, egokitzapen bat justifikatu eta emaitza egiaztatu du.',
+      'Adostu lehen egoeratik zertan bereizi behar duen bigarrenak. Erabili ikaslearen azalpena eta egindako lana batera.'),
+    product: form('task',
+      'Berrikusi sortu duzun lana. Hautatu hiru elementu, lana zertarako eta norentzat egin duzun kontuan hartuta.',
+      [
+        'Zein beharri erantzun nahi dio lanak? Norentzat egin duzu?',
+        'Zein hiru elementu aukeratu dituzu? Adierazi non dagoen bakoitza eta zertarako balio duen.',
+        'Zer hobetu duzu lehen zirriborrotik? Erakutsi adibide bat.'
+      ],
+      'Adostutako hiru elementuak aurki daitezke lanean, eta helburuarekin duten lotura azaldu du ikasleak.',
+      'Zehaztu hiru elementuak ataza eman aurretik. Kontrastatu azalpena azken lanarekin eta jaso egiaztatutako elementu kopurua.'),
+    implementation: form('record',
+      'Alderatu onartutako plangintza eta egindakoaren erregistroa. Erabili jarduerako datuak soilik.',
+      [
+        'Zer saio, neurri edo ekintza zeuden aurreikusita? Zenbat guztira?',
+        'Zenbat gauzatu dira? Zein erregistrotan egiazta daitezke?',
+        'Adierazleak beste baldintzaren bat badu, zein da eta nola egiaztatu da?'
+      ],
+      'Egiaztatu gauzatutako kopuruak edo proportzioak aurreikusitako atalasea betetzen duela eta gainerako baldintzak dokumentatuta daudela.',
+      'Aurreikusitako kopurua zero bada, ez kalkulatu ehunekorik. Bereizi jarduera gauzatu izana eta ikasleek lortutako emaitzak.'),
+    participation: form('record',
+      'Erabili bertaratze-erregistro egiaztatua. Eman taldeko kopuruak soilik, ikasle bakoitza behin zenbatuta aldi bakoitzean.',
+      [
+        'Zein da aztertutako aldia eta zenbat ikaslek zuten parte hartzeko aukera?',
+        'Zenbatek hartu dute parte gutxienez behin?',
+        'Zenbatek bete dute aurrez adostutako parte-hartze erregularraren irizpidea? Zein zen irizpidea?',
+        'Zenbat marka daude oraindik egiaztatu gabe?'
+      ],
+      'Alderatu aukeratutako parte-hartze tasa aurreko aldi baliokidekoarekin. Adierazleak igoera eskatzen badu, amaierako tasak hasierakoa gainditu behar du.',
+      'Bereizi gutxienez behin parte hartzea eta erregulartasuna. Marka hutsak egiaztatu arte, utzi emaitzak behin-behinean.'),
+    results: form('record',
+      'Aukeratu jarduerarekin zuzenean lotutako eskola-emaitza bat. Erabili taldeko datu agregatuak soilik.',
+      [
+        'Zer emaitza hautatu duzue eta zein irizpiderekin neurtu duzue?',
+        'Zenbat ikasle ebaluatu dira eta zenbatek lortu dute aurrez zehaztutako maila?',
+        'Zein iturritatik eta zein alditatik datoz datuak?'
+      ],
+      'Kalkulatu erreferentziazko mailara iritsi direnen ehunekoa ebaluatutakoen artean. Konparatu abiapuntuarekin eta adostutako hobekuntza-helburuarekin.',
+      'Erabili ebaluazio-irizpide bera bi aldietan. Zehaztu zenbat ikasle ebaluatu diren bietan. Aldaketak berez ez du kausa frogatzen.'),
+    offer: form('record',
+      'Berrikusi aurreko ikasturteko eskaintza, egindako saioen erregistroa eta sortutako lanak.',
+      [
+        'Zer ikaskuntza-esperientzia berri eskaini da? Zer zegoen lehen?',
+        'Zer egin dute ikasleek eta zer ekoizpen edo jardun egiazta daiteke?',
+        'Zer ebidentziak erakusten du esperientziak jarraipena izan duela edo izango duela?'
+      ],
+      'Aurreko eskaintzarekiko berritasuna, gauzatutako lana eta jarraipenaren froga dokumentatu dira. Jaso proposamen hutsa eta egindakoa bereizita.',
+      'Alderatu hasierako eskaintza eta amaierako erregistroa. Ebaluazio-unitatea jarduera da, eta ez du ikasleen lorpen-ehunekorik behar.'),
+    gap: form('record',
+      'Erabili taldeak edo egoerak alderatzeko baimendutako datu agregatuak. Ez idatzi ezaugarri pertsonalik eta saihestu norbait identifikatzeko moduko talde txikiak.',
+      [
+        'Zer emaitza neurtu da, zer alditan eta zein irizpide komunekin?',
+        'Zein dira A eta B egoeretako emaitzak, neurri eta unitate beretan?',
+        'Zer aldatu da neurketen artean datuak interpretatzeko kontuan hartu behar dena?'
+      ],
+      'Bi egoeren arteko alde absolutua txikiagoa da amaieran. Aztertu egoera bakoitzaren bilakaera ere, beherakada orokorra hobekuntzatzat ez hartzeko.',
+      'Kalkulatu aldea hasieran eta amaieran. Ehunekoak badira, erabili ehuneko-puntuak. Ez batu bi taldeen emaitzak tasa bakarrean.'),
+    skill: form('task',
+      'Aukeratu jardueran landutako erronka bat eta erakutsi nola ebatziko zenukeen. Idatziz edo marrazki baten laguntzaz azal dezakezu.',
+      [
+        'Zer lortu nahi duzu eta zein datu edo ideia dira garrantzitsuak?',
+        'Zein bide aukeratu duzu? Erakutsi urratsak eta azaldu zergatik aukeratu dituzun.',
+        'Nola egiaztatu duzu emaitzak erronkari erantzuten diola?'
+      ],
+      'Egin beharrekoa identifikatu, bide egokia arrazoitu eta emaitza egiaztatu du, bere lanean ikus daitezkeen frogen bidez.',
+      'Zehaztu erronka eta arloko arrakasta-irizpidea banatu aurretik. Hautatu zailtasun pareko bi ataza hasierarako eta amaierarako.')
+  };
+
+  // An alternative audience needs different evidence, even for the same goal.
+  const perceptions = {
+    math: 'Aukeratutako ebazpen-bidea zergatik den egokia azal dezaket.',
+    reading: 'Irakurri dudan testuaren ideia nagusia nire hitzekin azal dezaket.',
+    autonomy: 'Lana hasi aurretik, zer urrats egingo ditudan erabaki dut.',
+    turn: 'Hitz egin aurretik, besteei amaitzen utzi diet.',
+    team: 'Taldeko erabakia hartzean, besteen proposamenak kontuan hartu ditut.',
+    basque: 'Nire ekimenez egin dut euskaraz taldeko lanean.',
+    participation: 'Taldeko kide sentitu naiz.',
+    offer: 'Jardueran lehen probatu gabeko zerbait egiteko aukera izan dut.',
+    gap: 'Jardueran parte hartzeko behar izan ditudan baliabideak eskura izan ditut.',
+    results: 'Landutakoa beste eskola-lan batean erabili dut.'
+  };
+  const observable = {
+    math: 'bi ebazpen-bide alderatu eta aukeraketa arrazoitzea',
+    reading: 'testuaren ideia nagusia bere hitzekin azaldu eta pasarte batekin lotzea',
+    motivation: 'zailtasun bat aurkitzean beste saiakera bat egitea',
+    participation: 'taldeko jardueran ekarpen bat egitea',
+    offer: 'jarduera berrian ikasitakoa azken ekoizpenean erabiltzea',
+    turn: 'solaskidearen txanda errespetatzea',
+    team: 'beste kide baten proposamena taldearen erabakian txertatzea',
+    basque: 'taldean bere ekimenez euskaraz hitz egitea',
+    autonomy: 'lanaren urratsak antolatu eta emaitza egiaztatzea'
+  };
+
+  function alternative(kind, topic) {
+    const focus = observable[topic] || 'jardueraren adierazlean zehaztutako jokabidea erakustea';
+    if (kind === 'family') return bank.family;
+    if (kind === 'self') return form('self',
+      'Pentsatu azken saioan. Adierazi zenbateraino zauden ados eta eman adibide bat.',
+      [
+        scale(perceptions[topic] || 'Jardueran zer lortu behar nuen ulertu dut.'),
+        scale('Zailtasun bat izan dudanean, nola jarraitu jakin dut.'),
+        'Zein unetan gertatu da hori? Eman adibide bat, izenik aipatu gabe.'
+      ],
+      'Aztertu item bakoitzean 3 edo 4 aukeratu dutenen ehunekoa. Irakurri adibideak pertzepzioaren esanahia argitzeko.',
+      'Erabili galdera berak bi unetan. Kontrastatu pertzepzioa irakaslearen behaketarekin edo lan-lagin batekin.');
+    if (kind === 'observe') return form('observe',
+      'Behaketaren ardatza da ' + focus + '. Jaso ikusitakoa, izenik gabe.',
+      [
+        'Zein unetan izan du ikasleak jokabide hori erakusteko aukera?',
+        'Zer egin edo esan du zehazki?',
+        'Zein laguntza behar izan du? Zer erakutsi du bere kabuz?'
+      ],
+      'Adostutako jokabidea jardun zehatz batean egiaztatu da. Behatzeko aukerarik egon ez bada, utzi ebaluatu gabe.',
+      'Zehaztu jokabidea eta zenbat aldiz behatuko duzuen. Erabili irizpide bera bi unetan. Taldeko datuak beste erregistro batean bildu.');
+    if (kind === 'task' && observable[topic]) return form('task',
+      'Bikoteka, prestatu taldearentzako jarduera bat. Gaurko erronka da ' + focus + '.',
+      [
+        'Zein bi aukera dituzue eta nola erabakiko duzue zein hautatu?',
+        'Aurkeztu proposamena. Zein unetan erakutsi duzu gaurko erronkan eskatutakoa?',
+        'Zer aldatuko zenuke hurrengo saioan? Zergatik?'
+      ],
+      'Jardunean egiaztatu da eskatutako ekintza, eta ikasleak adibide zehatz bat eman du.',
+      'Behatu jarduna bera ere. Erabili antzeko beste erabaki bat amaieran, adostutako irizpideari eutsita.');
+    if (kind === 'task') return bank.skill;
+    return form('record',
+      'Erabili jardueraren datu egiaztatuak. Jaso taldearen emaitza, izenik edo xehetasun pertsonalik gabe.',
+      [
+        'Zein alditako ebidentzia erabili duzue? Zer hartu duzue lorpenaren frogatzat?',
+        'Zenbat kasu ebaluatu dituzue eta horietatik zenbatek bete dute irizpidea?',
+        'Zenbat kasu geratu dira ebaluatu gabe? Zer falta da egiaztatzeko?'
+      ],
+      'Kalkulatu irizpidea bete dutenen proportzioa ebaluatutakoen artean. Ez dago emaitzarik inor ebaluatu ez bada.',
+      'Erabili definizio eta iturri bera hasieran eta amaieran. Adierazi bi aldietako kasu kopuruak eta alderatu emaitza helburuarekin.');
+  }
+
+  function suggest({ name = '', indicator = '', goal = -1, kind = 'auto' } = {}) {
+    const indicatorTopic = topicOf(indicator);
+    const activityTopic = topicOf(name);
+    const goalTopic = Number.isInteger(goal) ? byGoal[goal] : undefined;
+    // Broad competence indicators need the activity's actual subject.
+    const topic = indicatorTopic === 'skill'
+      ? (['math', 'reading'].includes(activityTopic) ? activityTopic : 'skill')
+      : indicatorTopic || activityTopic || goalTopic || 'custom';
+    const primary = bank[topic];
+    const mode = kinds.includes(kind) ? kind : (primary ? primary.kind : 'observe');
+    const proposal = primary && primary.kind === mode ? primary : alternative(mode, topic);
+    const result = form(proposal.kind, proposal.intro, proposal.questions, proposal.rubric, proposal.tip);
+    if (topic === 'custom') result.tip = 'Egokitu galderak eta irizpidea hautatutako adierazleari. ' + result.tip;
+    return result;
+  }
+
+  root.HeziBankua = Object.freeze({ goals, suggest });
+})(window);
+
+</script>
+<script>
+/* Hezi+ · Hezilab · CC BY-NC-SA 4.0
+ * Erantzuteko orri eramangarria. Ez erantsi jatorrizko objektua edo ikasle-zerrenda. */
+(function (root) {
+  'use strict';
+  const escape = value => String(value ?? '').replace(/[&<>"']/g, c =>
+    ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
+  const labels = ['Erabat desados', 'Desados', 'Ados', 'Erabat ados'];
+
+  // This function is embedded in the exported document and has no external dependencies.
+  function respondent() {
+    'use strict';
+    const el = id => document.getElementById(id);
+    const form = el('sheet');
+    const code = el('code');
+    const groups = Array.from(form.querySelectorAll('fieldset'));
+    const status = el('status');
+    const link = el('again');
+    const id = form.dataset.version;
+    let url = '';
+    function clearLink() {
+      if (url) URL.revokeObjectURL(url);
+      url = '';
+      link.hidden = true;
+      link.removeAttribute('href');
+    }
+    function read(group) {
+      const box = group.querySelector('textarea');
+      return box ? box.value.trim() : (group.querySelector('input:checked')?.value || '');
+    }
+    function mirror() {
+      el('print-code').textContent = code.value.trim().toUpperCase();
+      groups.forEach(group => {
+        const answer = group.querySelector('.print-answer');
+        if (answer) answer.textContent = read(group);
+      });
+    }
+    function refresh() {
+      clearLink();
+      status.textContent = '';
+      status.removeAttribute('data-state');
+      const count = groups.filter(group => read(group)).length;
+      el('meter').value = count;
+      el('progress').textContent = count + ' / ' + groups.length + ' erantzunda';
+      code.removeAttribute('aria-invalid');
+      groups.forEach(group => group.removeAttribute('aria-invalid'));
+      mirror();
+    }
+    function fail(message, control, frame) {
+      status.dataset.state = 'error';
+      status.textContent = message;
+      frame.setAttribute('aria-invalid', 'true');
+      control.focus();
+    }
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('input', refresh);
+    window.addEventListener('beforeprint', mirror);
+    window.addEventListener('pageshow', refresh);
+    el('print').addEventListener('click', () => { mirror(); window.print(); });
+    el('save').addEventListener('click', () => {
+      refresh();
+      const raw = code.value.trim();
+      if (!/^[A-Za-z0-9_-]{3,24}$/.test(raw)) {
+        return fail('Egiaztatu kodea. Erabili 3–24 karaktere (A–Z, 0–9, _ edo -).', code, code);
+      }
+      const values = groups.map(read);
+      const n = values.findIndex(v => !v || v.length > 4000);
+      if (n !== -1) {
+        return fail((n+1) + '. galdera berrikusi. Erantzuna ezin da hutsik utzi edo 4.000 karakteretik gorakoa izan.',
+          groups[n].querySelector('textarea, input'), groups[n]);
+      }
+      const key = raw.toUpperCase();
+      const packet = {format:'hezi-answers-1', id, answers:[{code:key, values}]};
+      try {
+        url = URL.createObjectURL(new Blob([JSON.stringify(packet)], {type:'application/json;charset=utf-8'}));
+        link.download = 'HeziPlus-' + id.replace(/[^A-Za-z0-9_-]/g, '').slice(-24) + '-' + key + '.json';
+        link.href = url;
+        link.hidden = false;
+        link.click();
+        status.dataset.state = 'ready';
+        status.textContent = 'Fitxategia prest dago. Egiaztatu deskarga eta bidali .json fitxategia irakasleari ikastetxeak adostutako bidetik. Ez da automatikoki bidali.';
+      } catch (_) {
+        status.dataset.state = 'error';
+        status.textContent = 'Arazo bat izan da deskargarekin. Ez itxi orria. Saiatu berriro edo gorde erantzunak PDF gisa inprimatzeko aukerarekin.';
+      }
+    });
+    refresh();
+    document.documentElement.classList.add('live');
+  }
+
+  function question(q, i) {
+    const n = i + 1, title = '<span class="num">' + String(n).padStart(2, '0') + '</span><span class="prompt">' + escape(q.text) + '</span>';
+    if (q.type === 'scale') {
+      return '<fieldset><legend>' + title + '</legend><div class="scale">' +
+        labels.map((label,j) => '<label><input type="radio" name="s'+n+'" value="'+(j+1)+'" required>' +
+          '<span><b>'+(j+1)+'</b> '+label+'</span></label>').join('') + '</div></fieldset>';
+    }
+    return '<fieldset><legend id="title'+n+'">' + title + '</legend>' +
+      '<textarea rows="4" maxlength="4000" required aria-labelledby="title'+n+'" placeholder="Idatzi hemen…"></textarea>' +
+      '<div class="print-answer" aria-hidden="true"></div></fieldset>';
+  }
+
+  function html(d) {
+    if (!d || typeof d.id !== 'string' || !d.id.trim() || !Array.isArray(d.questions) ||
+      !d.questions.length || d.questions.some(q => !q || !String(q.text ?? '').trim() || !['open','scale'].includes(q.type))) {
+      throw new Error('Berrikusi galdetegiaren kodea eta galderak.');
+    }
+    const kind = ({task:'Ikaslearen ataza',self:'Autoebaluazioa',family:'Familien galdetegia',
+      observe:'Behaketa-fitxa',record:'Taldeko datuen fitxa'})[d.kind] || 'Galdetegia';
+    const phase = ({start:'Hasiera',mid:'Jarraipena',end:'Amaiera'})[d.phase] || '';
+    const codeLabel = d.kind === 'record' ? 'Taldearen kodea' : d.kind === 'observe' ? 'Behatutako ikaslearen kodea' :
+      d.kind === 'family' ? 'Familiaren kodea' : 'Zure kodea';
+    const indicator = ['observe','record'].includes(d.kind) && d.indicator ?
+      '<div class="indicator"><strong>Lorpen-adierazlea</strong><div>'+escape(d.indicator)+'</div></div>' : '';
+    const title = escape(d.name || 'Hezi+');
+    return `<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Hezi+ · ${title}</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#801c42;--deep:#55112d;--ink:#2f2328;--note:#65575d;--paper:#fff;--line:#e4d8db;--rose:#faf0f3}
+body{margin:0;background:#f8f6f2;color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:780px;padding:24px 18px 12px;margin:auto}
+h1,p{margin:0}
+.top,.row,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{color:var(--accent);font-size:25px;font-weight:800;letter-spacing:-.05em}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;background:white;border-radius:10px;padding:8px 15px;border:1px solid #ac909b;font-size:15px;font-weight:600;color:var(--accent)}
+button:hover{background:var(--rose)}
+:focus-visible{outline:3px solid #126289;outline-offset:3px}
+.hero{background:var(--accent);color:white;padding:23px 26px;border-radius:17px;margin:17px 0}
+.tag{display:block;font-size:14px;font-weight:600}
+h1{font-size:clamp(23px,4vw,32px);line-height:1.24;margin-top:8px;letter-spacing:-.02em}
+.intro{margin-top:13px;white-space:pre-wrap}
+.indicator{background:var(--rose);border-radius:11px;color:var(--deep);padding:12px 16px;margin-top:16px}
+.indicator strong{font-size:14px}
+.code,fieldset,.end{border:1px solid var(--line);border-radius:15px;background:var(--paper);padding:20px;margin:0 0 15px;min-width:0}
+.code label{display:block;font-weight:650}
+.code input,textarea{border:1px solid #a49198;border-radius:9px;padding:11px 12px;width:100%;background:#fffcfc}
+.code input{max-width:275px;letter-spacing:.07em;margin-top:9px}
+.note,.foot{color:var(--note);font-size:14px}
+.note{margin-top:5px}
+.row{font-size:14px;color:var(--note);margin:18px 0 12px}
+progress{display:block;flex:1;min-width:65px;max-width:250px;height:10px;accent-color:var(--accent)}
+legend{float:left;display:flex;gap:11px;width:100%;font-size:17px;font-weight:600;line-height:1.45;padding:0 0 14px}
+legend+*{clear:both}
+.num{color:var(--accent);font-weight:750;font-size:14px;line-height:24px;flex-shrink:0;white-space:nowrap}
+.prompt{white-space:pre-wrap;min-width:0}
+textarea{resize:vertical;display:block;min-height:118px}
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.scale label{display:flex;gap:7px;align-items:center;cursor:pointer;padding:12px 9px;border-radius:10px;border:1px solid #c8b7bd;line-height:1.25;font-size:14px;min-height:55px}
+.scale label:hover{background:var(--rose)}
+.scale label:has(:checked){background:var(--rose);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--deep)}
+.scale input{width:18px;height:18px;margin:0;flex-shrink:0;accent-color:var(--accent)}
+.scale b{display:block;font-size:15px}
+[aria-invalid="true"],.code input[aria-invalid="true"]{border:2px solid #af1a32}
+#save{margin-top:14px;background:var(--accent);color:white;border-color:var(--accent);padding:11px 20px}
+#save:hover{background:var(--deep)}
+#status:not(:empty),noscript{display:block;margin-top:14px;padding:13px 15px;background:#e6f4ec;color:#125133;border-radius:9px}
+#status[data-state=error],noscript{background:#ffefeb;color:#8e1726}
+#again{color:var(--accent);font-weight:600;text-underline-offset:3px}
+#again:not([hidden]){display:inline-block;margin-top:10px}
+.foot{font-size:13px;padding:3px 4px 14px}
+.print-answer,#print-code{display:none}
+@media(max-width:650px){main{padding:14px 12px}.hero,.code,fieldset,.end{padding:16px}.scale{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:350px){.scale{grid-template-columns:1fr}.scale b{display:inline}}
+@page{size:A4;margin:16mm}
+@media print{
+  body,main,.hero,.code,fieldset,.indicator,.scale label,.num,.foot,.brand{background:white!important;color:black!important}
+  main{padding:0;max-width:none}body{font:11pt/1.4 "Segoe UI",sans-serif}h1{font-size:19pt}
+  .top button,.row,.end,noscript,.live textarea,.live #code{display:none}
+  .hero,.code,.indicator{padding:0;margin:0 0 4mm;border:0;border-radius:0}
+  .hero{border-bottom:1pt solid black;padding-bottom:4mm}
+  .code label{display:inline}.code .note{font-size:9pt}
+  .live #print-code{display:inline-block;min-width:55mm;margin-left:4mm;border-bottom:1px solid black}
+  fieldset{margin-bottom:4mm;break-inside:avoid;padding:3.5mm;border-radius:0;border:1px solid #999}
+  legend{font-size:11pt;break-after:avoid;padding-bottom:2mm}
+  .live .print-answer{display:block;clear:both;white-space:pre-wrap;overflow-wrap:anywhere}
+  .live .print-answer:empty{min-height:32mm}
+  .scale{grid-template-columns:repeat(4,1fr)}.scale label{font-size:9pt;border:0;padding:1.5mm;min-height:0}
+  .scale label:has(:checked){box-shadow:none;border:1pt solid black}
+  .scale input{accent-color:black}.foot{font-size:9pt}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">Hezi+</div><button id="print" type="button">Inprimatu / PDFa</button></div>
+  <header class="hero">
+    <span class="tag">${escape(kind)} · ${escape(d.term)}. hiruhilekoa · ${escape(phase)}</span>
+    <h1>${title}</h1>
+    ${d.intro ? '<p class="intro">'+escape(d.intro)+'</p>' : ''}${indicator}
+  </header>
+  <noscript>Deskargatu fitxategia eta ireki nabigatzailean JavaScript aktibatuta, erantzunak gorde ahal izateko.</noscript>
+  <form id="sheet" data-version="${escape(d.id)}" autocomplete="off" spellcheck="false" novalidate>
+    <div class="code">
+      <label for="code">${codeLabel}</label><span id="print-code" aria-hidden="true"></span>
+      <p class="note" id="code-hint">Erabili esleitutako kodea (3–24 karaktere, A–Z, 0–9, _ edo -). Ez idatzi izenik edo datu pertsonalik erantzunetan.</p>
+      <input id="code" aria-describedby="code-hint" type="text" spellcheck="false" autocapitalize="characters" required>
+    </div>
+    <div class="row"><span id="progress" aria-live="polite">Galdera guztiak bete</span><progress aria-label="Erantzundako galderak" id="meter" value="0" max="${d.questions.length}"></progress></div>
+    ${d.questions.map(question).join('')}
+    <div class="end">
+      <p><strong>Galdera guztiak erantzun ondoren</strong></p>
+      <p class="note">Deskargatu erantzunak orria itxi aurretik eta bidali fitxategia irakasleari ikastetxeak adostutako bidetik. Ez da ezer automatikoki gordetzen edo bidaltzen.</p>
+      <button id="save" type="button">Erantzunak deskargatu (.json)</button>
+      <p id="status" role="status" aria-live="polite"></p>
+      <a id="again" hidden>Deskargatu berriro</a>
+    </div>
+  </form>
+  <footer class="foot"><span>Hezilab · Hezi+</span><span>CC BY-NC-SA 4.0 · AAk lagunduta</span></footer>
+</main>
+<script>(${respondent.toString()})();<\/script>
+</body>
+</html>`;
+  }
+  root.HeziOrria = Object.freeze({html});
+})(window);
+
+</script>
+<script>
+/* Hezilab · CC BY-NC-SA 4.0 · Ez du sareko deirik egiten. */
+(() => {
+  'use strict';
+  function code(d) {
+    const phase = {start:'Hasiera',mid:'Jarraipena',end:'Amaiera'}[d.phase] || 'Jarraipena';
+    const title = 'Hezi+ · '+ d.term +'. hiruhilekoa · '+phase+' · '+d.name;
+    const cfg = {id:String(d.id), title, intro:(['record','observe'].includes(d.kind)?d.indicator+'\n\n':'')+(d.intro||''),
+      items:d.questions.map((q,i)=>({text:(i+1)+'. '+q.text, scale:q.type==='scale'}))};
+    const safe = JSON.stringify(cfg,null,2).replace(/[<>\u2028\u2029]/g, c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+    return `// Hezilab · CC BY-NC-SA 4.0 · HeziGaldetegia.gs
+// Kalkulu-orri honetako editoreek kodea irakur dezakete. Mugatu sarbidea.
+// Hurrengo galdetegirako, ordezkatu fitxategi honen edukia soilik.
+// 1. sortuGaldetegia exekutatu. Kalkulu-orrian agertuko da edizio-esteka.
+// 2. Egiaztatu nori baimendu erantzutea. Argitaratu Forms-en prest dagoenean.
+// 3. esportatuErantzunak exekutatu eta deskargatu JSON fitxategia kalkulu-orrian.
+const HEZI_GALDETEGIA = ${safe};
+` + String.raw`
+function heziGako_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw Error('Ireki Apps Script kalkulu-orriaren Luzapenak menutik.');
+  return 'hezi.form.1.'+ss.getId()+'.';
+}
+function heziSinadura_(x) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256, JSON.stringify(x), Utilities.Charset.UTF_8));
+}
+function heziEgitura_(items) {
+  return heziSinadura_(items.map(i=>[i.getId(), String(i.getType()), i.getTitle()]));
+}
+function heziLeihoa_(title, body) {
+  SpreadsheetApp.getUi().showModalDialog(HtmlService.createHtmlOutput(
+    '<style>body{font:15px/1.5 system-ui;color:#29232a}a{color:#801c42;font-weight:bold}textarea{width:98%;height:100px}</style>'+body
+  ).setWidth(465).setHeight(275), title);
+}
+function heziEsc_(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function sortuGaldetegia() {
+  const d=HEZI_GALDETEGIA, key=heziGako_()+d.id, props=PropertiesService.getDocumentProperties();
+  const lock=LockService.getDocumentLock();
+  lock.waitLock(20000);
+  let f, info, fresh=false;
+  try {
+    info=JSON.parse(props.getProperty(key)||'null');
+    if (info) {
+      if (info.hash!==heziSinadura_(d)) throw Error('Bertsio honek beste galdera batzuk ditu. Sortu bertsio berria Hezi+en.');
+      f=FormApp.openById(info.form);
+    } else {
+      f=FormApp.create(d.title,false);
+      fresh=true;
+      info={id:d.id,title:d.title,form:f.getId(),hash:heziSinadura_(d)};
+      props.setProperty(key,JSON.stringify(info));
+    }
+    if (!info.shape) {
+      if (f.isPublished() || f.getResponses().length) throw Error('Aztertu osatu gabeko galdetegia Drive-n.');
+      f.setCollectEmail(false).setAllowResponseEdits(false).setPublishingSummary(false)
+       .setShowLinkToRespondAgain(false).setShuffleQuestions(false)
+       .setDescription(d.intro+'\n\nErabili esleitutako kodea. Ez idatzi izenik, helbide elektronikorik edo bestelako datu pertsonalik.');
+      const old=f.getItems();
+      if (old.length>d.items.length+1) throw Error('Galdetegiaren egitura aldatu da.');
+      (old[0]?old[0].asTextItem():f.addTextItem()).setTitle('Erantzun-kodea')
+        .setRequired(true).setHelpText('Erabili kode bakoitza behin. 3–24 karaktere (letrak, zenbakiak, _ edo -).')
+        .setValidation(FormApp.createTextValidation().requireTextMatchesPattern('^[A-Za-z0-9_-]{3,24}$')
+          .setHelpText('Idatzi emandako kodea (3–24 karaktere).').build());
+      d.items.forEach((q,i)=>{
+        const cur=old[i+1];
+        const item=q.scale ?
+          (cur?cur.asScaleItem():f.addScaleItem()).setBounds(1,4).setLabels('Erabat desados','Erabat ados')
+            .setHelpText('1 · Erabat desados   2 · Desados   3 · Ados   4 · Erabat ados') :
+          (cur?cur.asParagraphTextItem():f.addParagraphTextItem()).setValidation(
+            FormApp.createParagraphTextValidation().requireTextLengthLessThanOrEqualTo(4000).build());
+        item.setTitle(q.text).setRequired(true);
+      });
+      const sid=SpreadsheetApp.getActiveSpreadsheet().getId();
+      if (fresh || !f.getDestinationType()) f.setDestination(FormApp.DestinationType.SPREADSHEET,sid);
+      if (f.getDestinationId()!==sid) throw Error('Egiaztatu erantzunen helmuga Forms-en.');
+      info.shape=heziEgitura_(f.getItems());
+      props.setProperty(key, JSON.stringify(info));
+    }
+  } finally { lock.releaseLock(); }
+  heziLeihoa_('Hezi+ · '+(f.isPublished()?'Argitaratuta':'Zirriborroa'),
+    '<p>'+heziEsc_(d.title)+'</p><a target="_blank" rel="noopener" href="'+heziEsc_(f.getEditUrl())+'">Ireki Google Forms-en</a>'+
+    '<p>Berrikusi ezarpenak eta sarbideak. Erantzuteko esteka soilik partekatu. Galderak aldatzeko, sortu bertsio berria Hezi+en.</p>');
+}
+
+function esportatuErantzunak() {
+  const prefix=heziGako_(), ui=SpreadsheetApp.getUi(), data=PropertiesService.getDocumentProperties().getProperties();
+  const list=Object.keys(data).filter(k=>k.indexOf(prefix)===0).map(k=>JSON.parse(data[k])).filter(x=>x.shape);
+  if (!list.length) throw Error('Exekutatu sortuGaldetegia lehenengo.');
+  let info=list[0];
+  if (list.length>1) {
+    const r=ui.prompt('Idatzi galdetegiaren zenbakia',list.map((x,i)=>(i+1)+'. '+x.title+' · '+x.id).join('\n'),ui.ButtonSet.OK_CANCEL);
+    if (r.getSelectedButton()!==ui.Button.OK) return;
+    info=list[Number(r.getResponseText())-1];
+    if (!info) throw Error('Zenbaki baliogabea.');
+  }
+  const f=FormApp.openById(info.form), items=f.getItems();
+  if (info.shape!==heziEgitura_(items)) throw Error('Galderak aldatu dira. Egiaztatu jatorrizko bertsioa Forms-en.');
+  const latest=new Map(), repeated=new Set();
+  for (const r of f.getResponses()) {
+    const fields=new Map(r.getItemResponses().map(a=>[a.getItem().getId(),String(a.getResponse()).trim()]));
+    const [raw,...values]=items.map(i=>fields.get(i.getId())||'');
+    if (!/^[A-Za-z0-9_-]{3,24}$/.test(raw) || values.some((v,i)=>!v || v.length>4000 ||
+      (String(items[i+1].getType())==='SCALE'&&!/^[1-4]$/.test(v)))) throw Error('Egiaztatu kodeak eta erantzunak Forms-en.');
+    const code=raw.toUpperCase(), time=r.getTimestamp().getTime();
+    if (latest.has(code)) repeated.add(code);
+    if (!latest.has(code)||latest.get(code).time<=time) latest.set(code,{code,values,time});
+  }
+  if (!latest.size) return ui.alert('Oraindik ez dago erantzunik.');
+  if (repeated.size && ui.alert('Kode errepikatuak ('+repeated.size+')',
+    'Kode bakoitzeko azken erantzuna soilik esportatu? Jatorrizko guztiak gordeko dira.',
+    ui.ButtonSet.OK_CANCEL)!==ui.Button.OK) return;
+  const answers=Array.from(latest.values(),x=>({code:x.code,values:x.values}));
+  const json=JSON.stringify({format:'hezi-answers-1',id:info.id,answers:answers});
+  const filename='hezi-'+info.id.replace(/[^a-zA-Z0-9_-]/g,'_')+'.json';
+  heziLeihoa_('Hezi+ · '+answers.length+' erantzun',
+    '<p>'+heziEsc_(info.title)+'</p><a id="save" download="'+filename+'">Deskargatu JSON fitxategia</a>'+
+    '<p>Gorde toki pribatu batean. Hezi+en, ireki dagokion galdetegia eta inportatu fitxategia.</p>'+
+    '<textarea id="json" readonly aria-label="JSON">'+heziEsc_(json)+'</textarea>'+
+    '<script>document.getElementById("save").href=URL.createObjectURL(new Blob([document.getElementById("json").value],{type:"application/json"}));</scr'+'ipt>');
+}
+`;
+  }
+  window.HeziForms = Object.freeze({code});
+})();
+
+</script>
+<script>
+/* Hezilab · Hezi+ Galdetegiak · CC BY-NC-SA 4.0 */
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s), screen=$('#screen'), dialog=$('#dialog'), bank=window.HeziBankua;
+const E=v=>String(v??'').replace(/[<>"'&]/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[k]);
+const phases={start:'Hasiera',mid:'Jarraipena',end:'Amaiera'};
+const kinds={task:'Ikaslearen ataza',observe:'Irakaslearen behaketa',self:'Ikaslearen autoebaluazioa',family:'Familien galdetegia',record:'Taldearen erregistroa'};
+const ok=(b,msg='Egiaztatu fitxategiaren formatua.')=>{if(!b)throw Error(msg)};
+const clean=(s,max=4000)=>{ok(typeof s==='string'&&s.length<=max);return s.trim()};
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>x.toString(16).padStart(2,'0')).join('');
+const opt=(k,label,key)=>`<option value="${E(k)}"${String(k)===String(key)?' selected':''}>${E(label)}</option>`;
+const options=(o,v)=>Object.entries(o).map(([k,l])=>opt(k,l,v)).join('');
+const btn=(a,t,c='',arg='')=>`<button type="button" class="${c}" data-a="${a}" data-arg="${E(arg)}">${E(t)}</button>`;
+const field=(key,label,val,len=240)=>`<label><span>${label}</span><input data-k="${key}" maxlength="${len}" value="${E(val)}"></label>`;
+const area=(key,label,val,rows=3,len=4000)=>`<label><span>${label}</span><textarea rows="${rows}" maxlength="${len}" data-k="${key}">${E(val)}</textarea></label>`;
+const select=(key,label,opts)=>`<label><span>${label}</span><select data-k="${key}">${opts}</select></label>`;
+const validKey=id=>typeof id==='string'&&/^[a-f0-9]{20}$/.test(id);
+function validate(d){
+  ok(d&&validKey(d.id)&&Object.hasOwn(kinds,d.kind)&&Object.hasOwn(phases,d.phase)&&[1,2,3].includes(d.term));
+  ok(clean(d.name,240)&&clean(d.indicator,2000),'Idatzi jardueraren izena eta lorpen-adierazlea.');
+  clean(d.intro);ok(Array.isArray(d.questions)&&d.questions.length>0&&d.questions.length<=20,'Sartu 1 eta 20 galdera artean.');
+  for(const q of d.questions)ok(q&&['open','scale'].includes(q.type)&&clean(q.text,1000),'Osatu galdera guztiak edo kendu hutsik daudenak.');
+}
+function publicData(d){
+  return {id:d.id,name:d.name,term:d.term,phase:d.phase,kind:d.kind,intro:d.intro,
+    indicator:['observe','record'].includes(d.kind)?d.indicator:'—',questions:d.questions.map(q=>({text:q.text,type:q.type}))};
+}
+function linkFor(d){
+  const payload=new TextEncoder().encode(JSON.stringify(publicData(d)));
+  if(payload.length>5500)return '';
+  const token=btoa(String.fromCharCode(...payload)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  return 'https://heziplus.github.io/plangintza-aplikazioa/galdetegiak.html?orria='+d.id.slice(-8)+'#erantzun='+token;
+}
+if(location.hash.startsWith('#erantzun=')){
+  try{
+    const token=location.hash.slice(10);ok(token.length<=8000);
+    const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))));
+    validate(d);
+    const out=window.HeziOrria.html(publicData(d));
+    $('#app').remove();
+    const show=()=>{document.open();document.write(out);document.close()};
+    if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',show,{once:true});else show();
+  }catch{document.body.textContent='Galdetegiaren esteka osatu gabe dago. Eskatu berriro esteka osoa edo HTML fitxategia.'}
+  return;
+}
+const demo=[
+ ['Matematika tailerra','Ebazpen-estrategia arrazoitzen du.',0],
+ ['Irakurketa gidatua','Testuaren ideia nagusia azaltzen du.',0],
+ ['Euskara mintzapraktika','Elkarrizketan txanda errespetatzen du.',4],
+ ['Ikasteko estrategiak','Bere lana urratsetan antolatzen du.',7]
+].map(([name,label,goal],i)=>({id:'demo'+i,name,example:true,inds:[{label,goal,target:75}]}));
+let lastSuggested="";
+let ctx={},pool=[],d,book=[],view='edit',source=0,which=0,dirty=false,changed=false,unbacked=new Set(),timer,activeRow=0;
+function notify(s,error=false){
+  const el=$('#toast');el.hidden=false;el.textContent=s;el.className=error?'error':'';
+  clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,error?8200:4400);
+}
+function modal(title,body){
+  dialog.innerHTML=`<div class="stack"><div class="row between"><h2 id="modalName">${E(title)}</h2>${btn('close','Itxi','mini')}</div>${body}</div>`;
+  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
+}
+function download(name,data,type='application/json'){
+  const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+async function copy(s){
+  try{await navigator.clipboard.writeText(s);notify('Kopiatuta.')}
+  catch{modal('Kopiatu testua',`<p>Hautatu testu osoa eta kopiatu.</p><textarea id="copyBox" rows="8" readonly>${E(s)}</textarea>`);$('#copyBox').select()}
+}
+function parseActivity(a,i){
+  const indicators=[],goals=Array.isArray(a?.objectives)?a.objectives.map(Number).filter(x=>Number.isInteger(x)&&x>=0&&x<8):[];
+  const add=(v,g=-1)=>{if(typeof v==='string'&&v.trim()&&!indicators.some(x=>x.label===v.trim()))indicators.push({label:v.trim().slice(0,2000),goal:g})};
+  goals.forEach(g=>add(a._goalIndicators?.[g],g));
+  if(Array.isArray(a?.ach))a.ach.forEach((v,j)=>add(v,goals[j]??-1));
+  if(!indicators.length)goals.forEach(g=>add(bank.goals[g],g));
+  return {id:String(a?.id??'plan-'+i).slice(0,150),name:String(a?.name||'Jarduera '+(i+1)).slice(0,240),inds:indicators};
+}
+let lastStorage=null;
+const key=()=> 'hezi-galdetegiak-1:'+JSON.stringify([ctx.code||'banaka',ctx.year||'']);
+function readBook(){
+  try{
+    lastStorage=localStorage.getItem(key());const data=JSON.parse(lastStorage||'[]');ok(Array.isArray(data));
+    book=data.map(x=>{validate(x);return {...x,rows:[]}});
+  }catch{book=[];ctx.noStore=true;}
+}
+function persist(){
+  $('#storehint').textContent=ctx.label||'Ebidentziak';
+  $('button[data-a=library]').textContent='Nire galdetegiak'+(book.length?' ('+book.length+')':'');
+  if(!ctx.noStore)try{
+    if(localStorage.getItem(key())!==lastStorage)throw Error('Beste fitxa batean aldatu da.');
+    const payload=JSON.stringify(book.map(({rows,...rest})=>rest));localStorage.setItem(key(),payload);lastStorage=payload;return true;
+  }catch{}
+  notify('Ezin izan da nabigatzailean gorde. Deskargatu irakaslearen kopia.',true);return false;
+}
+const normalizeQuestions=x=>x.questions.map(q=>({text:q.text,type:q.type}));
+function fields(x){return {name:x.name,indicator:x.indicator,kind:x.kind,goal:x.goal,term:x.term,phase:x.phase,intro:x.intro,questions:normalizeQuestions(x),rubric:x.rubric.trim(),target:x.target,aid:x.aid}}
+function match(a,b){return JSON.stringify(fields(a))===JSON.stringify(fields(b))}
+function focusKey(){return JSON.stringify([d.name,d.indicator,d.goal,d.kind])}
+function save(){
+  if(d.name.trim()&&d.indicator.trim()&&!changed&&focusKey()!==lastSuggested){
+    const proposal=bank.suggest({...d,kind:kindChosen?d.kind:'auto'});
+    if(JSON.stringify(normalizeQuestions(proposal))!==JSON.stringify(normalizeQuestions(d))||d.intro!==proposal.intro){
+      suggest(kindChosen?d.kind:'auto');render('edit',false);
+      screen.querySelector('.grid>div:nth-child(2)').scrollIntoView();
+      notify('Adierazleari egokitutako galderak eguneratu dira. Berrikusi eta sakatu berriro sortzeko botoia.');
+      return false;
+    }
+  }
+  validate(d);ok(clean(d.rubric),'Zehaztu balorazio-irizpidea.');
+  d.rubric=d.rubric.trim();
+  ok(d.target===''||(Number.isFinite(+d.target)&&d.target>=0&&d.target<=100),'Helburuak 0 eta 100 artekoa izan behar du.');
+  const old=book.find(x=>x.id===d.id);
+  if(old&&match(old,d))d=old;
+  else{
+    if(old&&!confirm('Aldaketekin beste bertsio bat sortuko da. Lehengo galdetegia eta haren erantzunak bere horretan gordeko dira saio honetan. Jarraitu?'))return false;
+    if(old)d={...d,id:uid(),rows:[]};
+    book.unshift(d);if(!persist())unbacked.add(d.id);
+  }
+  dirty=false;changed=false;activeRow=0;return true;
+}
+function replaceable(){
+  return !dirty||confirm('Gorde gabeko aldaketak baztertu nahi dituzu?');
+}
+function suggest(kind='auto'){
+  Object.assign(d,bank.suggest({...d,kind}));lastSuggested=focusKey();changed=false;dirty=true;
+}
+function choose(ind=0){
+  which=ind;kindChosen=false;
+  const a=pool[source],item=a?.inds[ind];
+  d={id:uid(),aid:a?.id??'',name:a?.name||'',indicator:item?.label||'',goal:item?.goal??-1,phase:'end',term:ctx.term||1,target:item?.target??'',rows:[],example:!!a?.example};
+  suggest();dirty=false;
+}
+function start(config={}){
+  ctx=config;pool=Array.isArray(ctx.activities)?ctx.activities.map(parseActivity):[];
+  readBook();
+  $('#exit').hidden=!ctx.close;
+  $('#storehint').textContent=ctx.label||'Ebidentziak';
+  $('button[data-a=library]').textContent='Nire galdetegiak'+(book.length?' ('+book.length+')':'');
+  if(ctx.label&&!pool.length)$('#subtitle').textContent='Aldi honetan ez da jarduerarik aurkitu. Hautatu «Berria» edo probatu Itsasargiko adibide bat.';
+  source=pool.length?Math.max(0,pool.findIndex(x=>x.id===ctx.selected)):0;
+  if(!pool.length)pool=demo.slice();
+  choose();render('edit');
+}
+function editView(){
+  const item=pool[source],choices=item?.inds||[];
+  const src=pool.map((a,i)=>opt(i,(a.example?'Adibidea · ':'')+a.name,source)).join('');
+  return `<div class="grid">
+  <div class="stack">
+  <section class="panel stack">
+    <div class="row between"><h2>Jarduera eta helburua</h2>${btn('paste','Sheets-etik ekarri','mini')}</div>
+    ${select('source','Jarduera aukeratu',opt(-1,'Nire jarduera idatzi',source)+src)}
+    ${field('name','Galdetegiaren izenburua',d.name)}
+    <div class="cols">${select('term','Aldia',[1,2,3].map(x=>opt(x,x+'. hiruhilekoa',d.term)).join(''))}${select('phase','Neurketa',options(phases,d.phase))}</div>
+    ${choices.length>1?select('which','Plangintzako adierazlea',choices.map((x,i)=>opt(i,(x.goal>=0?(x.goal+1)+'. '+bank.goals[x.goal]+' · ':'')+x.label,which)).join('')):''}
+    ${select('goal','Hezi+ helburua',opt(-1,'Beste bat / zehaztu gabe',d.goal)+bank.goals.map((g,i)=>opt(i,(i+1)+'. '+g,d.goal)).join(''))}
+    ${area('indicator','Lorpen-adierazlea',d.indicator,3,2000)}
+    ${select('kind','Ebidentzia jasotzeko tresna',options(kinds,d.kind))}
+    <button class="alt" data-a="propose">Galderak proposatu</button>
+    <p class="small">Jarduera, adierazlea eta helburua erabiliko dira galdera-bankuko eredua hautatzeko. Egokitu proposamena taldeari.</p>
+    <details><summary>Plangintzaren kopia kargatu (.json)</summary><div class="stack"><p class="small">Hezi+en gordetako plangintzatik jarduerak eta adierazleak soilik hartzen dira. Jatorrizko datuak ez dira aldatuko.</p><input type="file" id="planfile" aria-label="Plangintza aukeratu" accept=".json"></div></details>
+  </section>
+  </div>
+  <div class="stack"><section class="panel stack">
+    <div class="row between"><h2>Galdetegiaren zirriborroa</h2>${btn('share','Galdetegia sortu →','mini alt')}</div>
+    ${area('intro','Erantzuteko argibideak edo testua',d.intro,4)}
+    ${d.questions.map((q,i)=>`<div class="q"><div class="qhead"><label for="q${i}" class="qnum">${i+1}</label><select data-type="${i}" aria-label="${i+1}. erantzun mota">${options({open:'Erantzun irekia',scale:'1–4 adostasun-eskala'},q.type)}</select>${btn('delq','Kendu','plain',i)}</div><textarea id="q${i}" aria-label="${i+1}. galdera" data-q="${i}" rows="2" maxlength="1000">${E(q.text)}</textarea>${q.type==='scale'?'<small>1 · Erabat desados &nbsp; 2 · Desados &nbsp; 3 · Ados &nbsp; 4 · Erabat ados</small>':''}</div>`).join('')}
+    <div class="row">${btn('addq','＋ Galdera gehitu')}</div>
+    <div class="note"><b>Irakaslearentzat</b><p>${E(d.tip)}</p></div>
+    ${area('rubric','Balorazio-irizpidea · irakasleak soilik ikusiko du',d.rubric,3)}
+    ${['observe','task'].includes(d.kind)?`<label><span>Taldearen lorpen-helburua (%) · aukerakoa</span><input type="number" step="any" min="0" max="100" placeholder="Adibidez, 75" data-k="target" value="${E(d.target)}"></label>`:''}
+    <p class="small">Ez sartu izenik, helbide elektronikorik edo datu pertsonalik. Galdetegi bakoitzak erantzun-kode bat eskatuko du.</p>
+    <div class="footbuttons">${btn('share','Galdetegia sortu →','main')}</div>
+  </section></div></div>`;
+}
+function heading(){
+ return `<section class="panel slim stack"><div class="row between"><div><div class="stepTitle">${E(kinds[d.kind])} · ${d.term}. hiruhilekoa · ${phases[d.phase]}</div><h2>${E(d.name)}</h2></div><div class="row">${btn('backup','Irakaslearen kopia (.json)','mini') }${btn('clone',d.phase==='end'?'Hasierako kopia sortu':'Amaierako kopia sortu','mini')}</div></div><p>${E(d.indicator)}</p></section>`;
+}
+function shareView(){
+ const url=linkFor(d);
+ return `<div class="stack">${heading()}<div class="grid"><div class="stack">
+  <section class="panel stack">
+  <h2>Esteka edo fitxategia</h2>
+  <div class="small">Eman erantzule bakoitzari kode bakarra (adibidez, IK-017). Erabili kode bera hasieran eta amaieran. Gorde izenen lotura aparte.</div>
+  <div class="stack">${url?btn('link','Erantzuteko esteka kopiatu','main'):'<p class="note">Galdetegi luzea da. Erabili HTML fitxategia edo Google Forms.</p>'}
+  ${btn('offline','Erantzuteko orria deskargatu (.html)',url?'':'main')}
+  ${btn('print','Inprimatu / PDF gisa gorde')}</div>
+  <p class="small">Estekak eta HTMLak galderak daramatzate. Erantzuleak JSON fitxategia deskargatu eta ikastetxeko kanaletik itzuli behar dizu. Ireki <b>Emaitzak</b> fitxategiak batera kargatzeko.</p>
+  </section>
+  <section class="panel stack">
+  <h2>Google Forms bidez</h2>
+  <p>Erantzunak ikastetxeko Google Sheets orrian automatikoki biltzeko.</p>
+  ${btn('forms','Forms-erako kodea eta urratsak','alt')}
+  <p class="small">Googleko baimena behar da. Zirriborroa zuk berrikusi eta argitaratuko duzu.</p></section>
+  <div class="note"><b>Orain gorde irakaslearen kopia.</b> Berreskuratzeko, ireki «Nire galdetegiak». Ez partekatu kopia hori ikasleekin.</div>
+  ${btn('results','Emaitzak ireki →','main')}
+  </div>
+  <div class="stack"><div class="row between"><h2>Erantzuleak ikusiko duena</h2>${btn('edit','Editatu','mini')}</div>
+  <iframe class="preview" title="Galdetegiaren aurrebista" id="preview"></iframe></div></div></div>`;
+}
+function formsView(){
+ modal('Google Forms eta Sheets',`<p>Hautatutako galdetegiaren kodea prest dago. Erabili ikastetxeak baimendutako eta sarbide mugatuko kalkulu-orria.</p>
+ <ol><li>Kopiatu kodea. Google Sheets-en ireki <b>Luzapenak → Apps Script</b>.</li>
+ <li>Gehitu script-fitxategi bat <b>HeziGaldetegia</b> izenarekin. Itsatsi kodea eta gorde. Beste galdetegi bat sortzeko, ordezkatu fitxategi horren edukia soilik. Mantendu aurretik zeuden gainerako scriptak.</li>
+ <li>Hautatu <b>sortuGaldetegia</b> eta sakatu <b>Exekutatu</b>. Berrikusi Googlek eskatutako baimenak. Itzuli kalkulu-orrira eta ireki zirriborroaren esteka.</li>
+ <li>Egiaztatu sarbidea, helbide elektronikoen bilketa eta galderak. Argitaratu prest zaudenean eta eman erantzuteko esteka soilik. Erantzunak fitxa berri batean bilduko dira.</li>
+ <li>Erantzunak ekartzeko, exekutatu <b>esportatuErantzunak</b>. Deskargatu JSONa kalkulu-orrian eta ireki hemen «Emaitzak» atala. Galderak aldatzeko, sortu bertsio berria Hezi+en.</li></ol>
+ <div class="row">${btn('copygs','Kodea kopiatu','main') }${btn('downloadgs','Kodea deskargatu (.gs)')}</div>
+ <textarea readonly aria-label="Apps Script kodea" class="mono" rows="6" id="gs">${E(window.HeziForms.code(d))}</textarea><p id="gsmsg" role="status"></p>`);
+}
+function downloadCopy(item){
+ download('HeziPlus-irakaslea-'+item.id+'.json',JSON.stringify({format:'hezi-teacher-1',quiz:item},null,2));
+ unbacked.delete(item.id);notify('Irakaslearen kopia deskargatzeko eskatu da. Egiaztatu fitxategia gorde dela.');
+}
+function gradeable(x){return ['task','observe'].includes(x.kind)}
+const pct=(k,n)=>n?'% '+String(Math.round(1000*k/n)/10).replace('.',','):'—';
+function counts(x){
+ const n=x.rows.filter(r=>r.grade!=='').length,y=x.rows.filter(r=>r.grade==='yes').length;
+ return {n,y,pending:x.rows.length-n};
+}
+function scaleSummary(x){
+ return x.questions.map((q,i)=>{
+   const values=x.rows.map(r=>r.values[i]).filter(Boolean);
+   if(q.type!=='scale'||!values.length)return '';
+   const k=values.filter(v=>Number(v)>=3).length;
+   return (i+1)+'. itemean, '+k+'/'+values.length+' ados edo erabat ados ('+pct(k,values.length)+').';
+ }).filter(Boolean);
+}
+function compare(x){
+ if(x.phase!=='end')return '';
+ const starts=book.filter(o=>o.phase==='start'&&o.aid===x.aid&&o.name===x.name&&o.indicator===x.indicator&&o.kind===x.kind&&o.term===x.term&&o.rubric===x.rubric&&o.rows.length);
+ if(!starts.length)return '';
+ const b=starts.find(o=>o.id===x.pair||o.pair===x.id);
+ if(!b)return '';
+ const rows=b.rows.map(r=>[r,x.rows.find(s=>s.code===r.code)]).filter(a=>a[1]);
+ if(gradeable(x)){
+   const both=rows.filter(([a,c])=>a.grade&&c.grade),n=both.length;
+   if(!n)return '';
+   const k=i=>both.filter(a=>a[i].grade==='yes').length;
+   return `Bi neurketetan baloratutako kasuak: ${n}. Lorpena hasieran: ${k(0)}/${n} (${pct(k(0),n)}). Amaieran: ${k(1)}/${n} (${pct(k(1),n)}).`;
+ }
+ if(JSON.stringify(normalizeQuestions(x))!==JSON.stringify(normalizeQuestions(b)))return '';
+ return x.questions.map((q,i)=>{
+  if(q.type!=='scale')return '';
+  const both=rows.filter(([a,c])=>a.values[i]&&c.values[i]),n=both.length;
+  const k=j=>both.filter(a=>Number(a[j].values[i])>=3).length;
+  return n?`${i+1}. itemean 3 edo 4 aukeratu dutenen ehunekoa (bi unetako erantzun pareak: ${n}): hasieran ${pct(k(0),n)} eta amaieran ${pct(k(1),n)}.`:'';
+ }).filter(Boolean).join(' ');
+}
+function summaryText(x){
+ const {n,y,pending}=counts(x),scale=scaleSummary(x);
+ let out=x.indicator+' '+kinds[x.kind]+' · '+phases[x.phase].toLowerCase()+' · '+x.term+'. hiruhilekoa. ';
+ if(gradeable(x)){
+   out+=n?`Ebaluatutako kasuak: ${n}. Irizpidea bete dutenak: ${y} (${pct(y,n)}).`:'Oraindik ez dago kasu baloraturik.';
+   if(pending)out+=' Baloratu gabe: '+pending+'.';
+   if(x.target!==''&&n)out+=` Helburua % ${String(x.target).replace('.',',')}.`+(!pending?(100*y>=x.target*n?' Helburua lortu da ebaluatutakoen artean.':' Helburua ez da lortu ebaluatutakoen artean.'):' Behin-behineko emaitza.');
+ }else out+=(x.kind==='record'?'Talde-erregistroak: ':'Erantzun kopurua: ')+x.rows.length+'.';
+ if(scale.length)out+=' '+scale.join(' ');
+ if(['family','self'].includes(x.kind))out+=' Pertzepzioak beste ebidentzia batzuekin alderatu behar dira.';
+ const diff=compare(x);return out+(diff?' '+diff:'');
+}
+function card(label,value){return `<div><div class="metric">${E(value)}</div><small>${label}</small></div>`}
+function bars(){
+ const blocks=[];
+ const {n,y,pending}=counts(d);
+ const bar=(text,value,total,c)=>`<div class="barrow"><span>${E(text)}</span><div class="rail"><div style="width:${100*value/total}%;background:${c}"></div></div><b>${value}</b></div>`;
+ if(gradeable(d)&&d.rows.length){
+  const nAll=d.rows.length;
+  blocks.push(`<div class="plot"><h3>Balorazioak (${nAll})</h3>${bar('Lortuta',y,nAll,'#20786f')}${bar('Bidean',n-y,nAll,'#b06028')}${bar('Baloratu gabe',pending,nAll,'#788790')}</div>`);
+ }
+ d.questions.forEach((q,i)=>{
+   if(q.type!=='scale')return;
+   const values=d.rows.map(r=>r.values[i]).filter(Boolean);
+   if(!values.length)return;
+   blocks.push(`<div class="plot"><h3>${i+1}. ${E(q.text)}</h3>${['Erabat desados','Desados','Ados','Erabat ados'].map((l,k)=>bar(l,values.filter(v=>Number(v)===k+1).length,values.length,'#20786f')).join('')}</div>`);
+ });
+ return blocks.join('');
+}
+function resultsView(){
+ const {n,y,pending}=counts(d), row=d.rows[activeRow],gradable=gradeable(d),has=d.rows.length>0;
+ return `<div class="stack">${heading()}
+ <div class="note ${unbacked.has(d.id)?'rose':'soft'}">Erantzunak eta balorazioak saio honetan soilik gordetzen dira. <b>Itxi aurretik, deskargatu irakaslearen kopia eguneratua.</b> Beste egun batean lanean jarraitzeko, kargatu «Nire galdetegiak» atalean.</div>
+ <div class="grid">
+ <div class="stack"><section class="panel stack">
+ <h2>Erantzunak bildu</h2>
+ <label><span>JSON fitxategi bat edo gehiago</span><input id="answers" type="file" accept=".json,application/json" multiple></label>
+ <p class="small">Kargatu galdetegi honetako erantzunak edo Google Formsetik esportatutako JSONa. Kode bera behin bakarrik zenbatzen da.</p>
+ ${btn('manual',gradable?'＋ Behaketa edo balorazioa sartu':'＋ Erantzuna eskuz sartu','alt')}
+ ${has?`<div class="rule stack">
+ ${select('activeRow','Erantzun-kodea',d.rows.map((r,i)=>opt(i,r.code+(gradable?' · '+({yes:'Lortuta',no:'Bidean','':'Baloratu gabe'})[r.grade]:''),activeRow)).join(''))}
+ <div class="row between">${btn('prev','← Aurrekoa','mini') }${btn('next','Hurrengoa →','mini')}</div></div>`:''}
+ </section>
+ <div class="note"><b>Irakaslearen irizpidea</b><p>${E(d.rubric)}</p></div>
+ ${row?`<section class="panel stack"><div class="row between"><h2>${E(row.code)}</h2>${btn('remove','Kendu','plain')}</div>
+ ${d.questions.map((q,i)=>`<div><div class="label">${i+1}. ${E(q.text)}</div><p class="answer">${E(row.values[i]||'—')}</p></div>`).join('')}
+ ${row.note?`<div><b>Oharra</b><p>${E(row.note)}</p></div>`:''}
+ ${gradable?select('grade','Irakaslearen balorazioa',options({'':'Baloratu gabe',yes:'Lortuta',no:'Bidean'},row.grade)):''}
+ </section>`:''}</div>
+ <section class="panel stack"><h2>Taldearen laburpena</h2>
+ ${gradable?`<div class="stats">${card('Ebaluatuak',n)}${card('Lortuta',y)}${card('Lorpena',pct(y,n))}</div><p class="small">Baloratu gabe: ${pending}. Kargatutako kasu baloratuak soilik erabili dira ehunekoa kalkulatzeko.</p>`:`<p class="note">Jasotako erregistroak: <b>${d.rows.length}</b>. ${d.kind==='record'?'Erregistro bakoitzak talde baten datuak jaso ditzake.':'Adostasun-mailak pertzepzioa adierazten du.'}</p>`}
+ ${has?`<div class="stack">${bars()}<h3>Baloraziorako testua</h3><p class="answer" id="summary">${E(summaryText(d))}</p>
+ <div class="row">${btn('copySummary','Laburpena kopiatu','alt') }${ctx.append&&ctx.selected===d.aid&&d.term===ctx.term&&(!gradable||n)?btn('append','Balorazioari erantsi','main'):''}</div>
+ ${gradable&&n?`<details><summary>Google Sheetsera eraman</summary><div class="stack"><p>Bilatu adierazlearen errenkada. Txantiloian 10–13 dira eta Itsasargiko ereduan 94–97. Egiaztatu C zutabea eta % helburua.</p>
+ ${btn('sheetNums','Kopiatu E eta F · '+n+' eta '+y)}
+ <p>Itsatsi E zutabetik hasita. G zutabeko formulak kalkulatuko du ehunekoa. Kopiatu laburpena H zutabean, behar baduzu.</p></div></details>`:''}
+ <div class="rule row">${btn('csv','Taula deskargatu (.csv)') }${btn('backup','Irakaslearen kopia (.json)','main')}</div>
+ </div>`:'<p class="small">Lehen erantzuna jasotakoan agertuko da laburpena. Erantzun irekiak irakasleak baloratuko ditu.</p>'}
+ <div class="note"><b>Hurrengo urratsa</b><p>${E(pending?'Baloratu gabeko kasuak berrikusi eta egiaztatu erantzunik falta den.':d.tip)}</p></div>
+ <div class="rule"><h3>Hasiera eta amaiera</h3><p class="small">Sortu beste uneko kopia goiko botoiarekin. Kode, irizpide eta jarduera berak erabiliz gero, bi unetako emaitzak amaierako laburpenean alderatuko dira. Ireki bi kopiak saio berean.</p></div>
+ </section></div></div>`;
+}
+function render(v=view,top=true){
+ view=v;
+ document.querySelectorAll('.steps button').forEach(el=>{if(el.dataset.a===v)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current')});
+ $('#context').textContent=d.example?'Itsasargi · Adibide fikziozkoa':ctx.label&&d.aid?'Plangintzatik':'Norberaren jarduera';
+ screen.innerHTML=v==='edit'?editView():v==='share'?shareView():resultsView();
+ if(v==='share')$('#preview').srcdoc=window.HeziOrria.html(publicData(d));
+ if(top)window.scrollTo(0,0);
+}
+function library(){
+ modal('Nire galdetegiak',`<p class="small">Nabigatzaile honetan gordetako galdetegiak. Erantzunak saio honetan edo kargatutako irakaslearen kopian daude.</p>
+ <label><span>Irakaslearen kopia berreskuratu (.json)</span><input type="file" id="teacherfile" accept=".json"></label>
+ ${book.length?book.map((x,i)=>`<section class="stack rule"><div><h3>${E(x.name)}</h3><div class="small">${x.term}. hiruhilekoa · ${phases[x.phase]} · ${E(kinds[x.kind])} · ${x.rows.length} erantzun · ${x.id.slice(-6)}</div></div>
+ <div class="row">${btn('use','Ireki','main mini',i)}${btn('backupOther','Kopia deskargatu','mini',i)}${btn('drop','Kendu','plain',i)}</div></section>`).join(''):'<div class="note">Galdetegi bat sortutakoan hemen agertuko da.</div>'}`);
+}
+function checkRows(rows,x,teacher=false){
+ ok(Array.isArray(rows)&&rows.length<=2500,'Fitxategian erantzun gehiegi daude edo formatua ez da zuzena.');
+ return rows.map(r=>{
+   const code=clean(r.code,24).toUpperCase();
+   ok(/^[A-Z0-9_-]{3,24}$/.test(code),'Egiaztatu kodeak. 3–24 karaktere onartzen dira.');
+   ok(Array.isArray(r.values)&&r.values.length===x.questions.length,'Erantzun kopurua ez dator bat galdetegi honekin.');
+   const values=r.values.map((v,i)=>{const a=clean(v);ok((a||teacher)&&(x.questions[i].type==='open'||/^[1-4]$/.test(a)||(teacher&&!a)),'Egiaztatu erantzun hutsak eta 1–4 eskalako balioak.');return a});
+   return {code,values,grade:teacher&&['yes','no'].includes(r.grade)?r.grade:'',note:teacher?clean(r.note||''):''};
+ });
+}
+async function readFile(file){
+ ok(file&&file.size<=15000000,'Fitxategiaren gehieneko tamaina 15 MB da.');
+ try{return JSON.parse((await file.text()).replace(/^\uFEFF/,''))}catch{throw Error('Ezin da JSONa irakurri. Egiaztatu fitxategia.')}
+}
+function merge(rows){
+ const map=new Map(d.rows.map(r=>[r.code,r]));let added=0,same=0,conflict=0;
+ for(const r of rows){
+   const old=map.get(r.code);
+   if(!old){added++;map.set(r.code,r)}
+   else if(JSON.stringify(old.values)===JSON.stringify(r.values)&&(!r.grade||old.grade===r.grade)&&(!r.note||r.note===old.note))same++;
+   else{conflict++;map.set(r.code,r)}
+ }
+ ok(map.size<=2500,'Galdetegi bakoitzean 2.500 erregistro onartzen dira.');
+ if(conflict&&!confirm(conflict+' kodek bestelako erantzunak edo balorazioak dituzte. Kode horietan azken fitxategiko erantzunek eta balorazioek aurrekoak ordezkatuko dituzte. Jarraitu?'))return;
+ if(added||conflict){d.rows=[...map.values()];unbacked.add(d.id);activeRow=Math.max(0,d.rows.length-added)}
+ if(activeRow>=d.rows.length)activeRow=0;
+ render('results',false);notify('Gehituta: '+added+' · Berdinak: '+same+' · Eguneratuta: '+conflict);
+}
+function restore(raw){
+ ok(raw?.format==='hezi-teacher-1','Kargatu irakaslearen kopia. Banakako erantzunak «Emaitzak» atalean kargatzen dira.');
+ const x=raw.quiz;validate(x);
+ const copy={...publicData(x),indicator:x.indicator,aid:clean(x.aid,150),goal:Number.isInteger(x.goal)&&x.goal>=0&&x.goal<8?x.goal:-1,target:x.target===''?'':Number(x.target),rubric:clean(x.rubric),tip:clean(x.tip||''),example:!!x.example,pair:validKey(x.pair)?x.pair:null,rows:checkRows(x.rows,x,true)};
+ ok((copy.target===''||Number.isFinite(copy.target)&&copy.target>=0&&copy.target<=100)&&new Set(copy.rows.map(r=>r.code)).size===copy.rows.length);
+ const old=book.find(b=>b.id===copy.id);
+ if(old)ok(match(old,copy),'Bertsio honek beste eduki bat du. Berrikusi jatorrizko kopia.');
+ if(!replaceable())return;
+ dialog.close();
+ if(old){d=old;merge(copy.rows)}else{book.unshift(copy);d=copy;persist()}
+ activeRow=0;dirty=false;changed=false;render('results');
+}
+function manual(){
+ modal('Eskuzko erregistroa',`<form id="manual" class="stack"><label><span>Erantzun-kodea · izenik gabe</span><input name="code" required maxlength="24" placeholder="IK-017" pattern="[A-Za-z0-9_\\-]{3,24}"></label>
+ ${d.questions.map((q,i)=>`<label><span>${i+1}. ${E(q.text)}</span>${q.type==='scale'?`<select name="r${i}">${options({'':'—',1:'1 · Erabat desados',2:'2 · Desados',3:'3 · Ados',4:'4 · Erabat ados'},'')}</select>`:`<textarea rows="2" name="r${i}" maxlength="4000"></textarea>`}</label>`).join('')}
+ <label><span>Ebidentziari buruzko oharra</span><textarea rows="2" name="note" maxlength="4000"></textarea></label>
+ ${gradeable(d)?`<p class="small">${E(d.rubric)}</p><label><span>Balorazioa</span><select name="grade">${options({'':'Baloratu gabe',yes:'Lortuta',no:'Bidean'},'')}</select></label>`:''}
+ <p class="small" role="alert" id="manualmsg"></p><button class="main">Erregistroa gorde</button></form>`);
+}
+function exportCsv(){
+ const rows=[['Kodea',...d.questions.map(q=>q.text),'Irakaslearen balorazioa','Oharra'],...d.rows.map(r=>[r.code,...r.values,({yes:'Lortuta',no:'Bidean','':''})[r.grade],r.note])];
+ const safe=s=>'"'+String(s).replace(/^[\s\x00-\x1f]*[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"';
+ download('HeziPlus-'+d.id+'.csv','\uFEFF'+rows.map(row=>row.map(safe).join(';')).join('\r\n'),'text/csv;charset=utf-8');
+}
+function paste(){
+ modal('Google Sheets · Adierazleak',`<p>Jardueraren fitxan, kopiatu <b>C10:D13</b> (txantiloia) edo <b>C94:D97</b> (Itsasargi). Lehen zutabean adierazlea eta bigarrenean ehunekoaren helburua ageri dira.</p>
+ <label><span>Jardueraren izena</span><input id="pname" maxlength="240" placeholder="Jardueraren izena"></label>
+ <label><span>Itsatsi adierazleak hemen</span><textarea rows="6" id="pdata" placeholder="Lorpen-adierazlea&#9;75%"></textarea></label>
+ <div role="alert" id="pmsg" class="small"></div>${btn('pasted','Jarduera gehitu','main') }`);
+}
+function pasteData(){
+ const name=$('#pname').value.trim(),raw=$('#pdata').value.trim();
+ ok(name&&raw,'Idatzi izena eta itsatsi adierazlea.');
+ const inds=raw.split(/\r?\n/).filter(x=>x.trim()).map(line=>{
+   const [label,x]=line.split('\t').map(s=>s.trim());
+   ok(label&&label.length<=2000,'Egiaztatu adierazlearen testua.');
+   let target='';if(x){target=Number(x.replace('%','').replace(',','.').trim());if(!x.includes('%')&&target>0&&target<1)target*=100;ok(Number.isFinite(target)&&target>=0&&target<=100,'Helburua ez da baliozkoa. Erabili % 75 edo 75%.')}
+   return {label,target,goal:-1};
+ });
+ ok(inds.length&&inds.length<=20,'Kopiatu jarduera bateko adierazleak soilik.');
+ if(!replaceable())return;
+ pool.push({name,inds,id:'sheet-'+uid()});source=pool.length-1;choose();dirty=true;dialog.close();render('edit');
+}
+function editCurrent(){
+ if(view!=='edit'){
+   d=structuredClone(d);lastSuggested=focusKey();kindChosen=false;
+   source=pool.findIndex(x=>x.id===d.aid);which=Math.max(0,pool[source]?.inds.findIndex(x=>x.label===d.indicator)??0);
+   render('edit');
+ }
+}
+function canLeave(){
+ return (!unbacked.size&&!dirty)||confirm('Gorde gabeko aldaketak edo deskargatu gabeko erantzunak daude. Benetan itxi nahi duzu?');
+}
+function error(e){notify(e.message||'Ezin izan da eragiketa amaitu.',true)}
+let kindChosen=false;
+screen.addEventListener('input',e=>{
+ if(view!=='edit')return;
+ const y=e.target,k=y.dataset.k,i=y.dataset.q;
+ if(i!=null){d.questions[i].text=y.value;changed=dirty=true}
+ if(y.tagName==='SELECT'||!k)return;
+ d[k]=k==='target'&&y.value!==''?Number(y.value):y.value;dirty=true;
+ if(k==='intro'||k==='rubric')changed=true;
+ if(k==='indicator'||k==='name')kindChosen=false;
+});
+document.addEventListener('change',async e=>{
+ const y=e.target,k=y.dataset.k;
+ try{
+  if(y.type==='file'){
+    const files=[...y.files],original=d;y.value='';if(!files.length)return;
+    if(y.id==='answers'){
+      let all=[];
+      ok(files.length<=1000&&files.reduce((s,f)=>s+f.size,0)<=20000000,'Kargatu fitxategiak multzo txikiagotan (gehienez 20 MB).');
+      for(const file of files){
+        const raw=await readFile(file);
+        ok(d===original&&raw?.format==='hezi-answers-1'&&raw.id===d.id,'Fitxategi bat ez dagokio galdetegi honi. Ireki bertsio egokia. Ez da ezer kargatu.');
+        all=all.concat(checkRows(raw.answers,d));ok(all.length<=2500);
+      }
+      merge(all);
+    }else if(y.id==='teacherfile')restore(await readFile(files[0]));
+    else if(y.id==='planfile'){
+      const raw=await readFile(files[0]),acts=(raw?.data||raw)?.activities;
+      ok(Array.isArray(acts)&&acts.length>0&&acts.length<=2000,'Ez da jarduerarik aurkitu plangintzaren kopian.');
+      if(!replaceable())return;
+      pool=acts.map(parseActivity);source=0;choose();render('edit');notify(pool.length+' jarduera kargatu dira.');
+    }
+    return;
+  }
+  if(y.dataset.type!=null){d.questions[y.dataset.type].type=y.value;changed=dirty=true;render(view,false);return}
+  if(!k||y.tagName!=='SELECT')return;
+  if(k==='activeRow'){activeRow=+y.value;render('results',false);return}
+  if(k==='grade'){d.rows[activeRow].grade=y.value;unbacked.add(d.id);render('results',false);return}
+  if(k==='source'||k==='which'){
+    if(!replaceable()){y.value=String(k==='source'?source:which);return}
+    if(k==='source')source=+y.value;
+    const prevTerm=d.term,prevPhase=d.phase;choose(k==='source'?0:+y.value);d.term=prevTerm;d.phase=prevPhase;kindChosen=false;
+    render('edit',false);
+    if(source===-1)$('[data-k=name]').focus();
+    return;
+  }
+  if(k==='kind'){
+    if(changed&&!confirm('Galdera berriak proposatzean eskuzko aldaketak ordezkatuko dira. Jarraitu?')){y.value=d.kind;return}
+    suggest(y.value);kindChosen=true;render('edit',false);return;
+  }
+  if(k==='goal')kindChosen=false;
+  d[k]=k==='term'||k==='goal'?+y.value:y.value;dirty=true;
+ }catch(ex){if(dialog.open)alert(ex.message);else error(ex)}
+});
+dialog.addEventListener('submit',e=>{
+ e.preventDefault();const f=new FormData(e.target);
+ try{
+ const row=checkRows([{code:f.get('code').trim(),values:d.questions.map((_,i)=>f.get('r'+i)),grade:f.get('grade'),note:f.get('note')}],d,true)[0];
+ ok(row.note||row.values.some(Boolean),'Idatzi gutxienez behaketa bat edo erantzun bat.');
+ ok(!d.rows.some(r=>r.code===row.code),'Kode hau jasota dago. Ireki lehendik dagoen erregistroa edo erabili beste kode bat.');
+ dialog.close();merge([row]);
+ }catch(ex){$('#manualmsg').textContent=ex.message}
+});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-a]');if(!b)return;
+ const a=b.dataset.a,i=Number(b.dataset.arg);
+ try{
+ switch(a){
+  case 'exit':if(canLeave()){unbacked.clear();dirty=false;ctx.close()}break;
+  case 'close':dialog.close();break;
+  case 'library':library();break;
+  case 'new':if(replaceable()){source=-1;choose();kindChosen=false;render('edit');$('[data-k=name]').focus()}break;
+  case 'paste':paste();break;
+  case 'pasted':try{pasteData()}catch(ex){$('#pmsg').textContent=ex.message}break;
+  case 'use':if(replaceable()){d=book[i];dirty=changed=false;activeRow=0;dialog.close();render(d.rows.length?'results':'share')}break;
+  case 'drop':{
+   if(!confirm('Galdetegia eta haren erantzunak nabigatzaile honetatik kenduko dira. Deskargatutako kopiak mantenduko dira. Jarraitu?'))break;
+   const old=book.splice(i,1)[0];unbacked.delete(old.id);persist();
+   if(old.id===d.id){source=0;choose();render('edit')} library();break;
+  }
+  case 'edit':editCurrent();break;
+  case 'propose':
+    if(!d.indicator.trim()){$('[data-k=indicator]').focus();throw Error('Zehaztu lorpen-adierazlea.')}
+    if(!changed||confirm('Eskuz moldatutako galderak eta irizpidea ordezkatu nahi dituzu?')){
+      suggest(kindChosen?d.kind:'auto');render('edit',false);notify('Proposamena prest. Berrikusi galderak eta balorazio-irizpidea.');
+      if(window.innerWidth<=850)screen.querySelector('.grid>div:nth-child(2)').scrollIntoView();
+    }break;
+  case 'addq':ok(d.questions.length<20,'Gehienez 20 galdera.');d.questions.push({text:'',type:'open'});changed=dirty=true;render('edit',false);$('#q'+(d.questions.length-1)).focus();break;
+  case 'delq':ok(d.questions.length>1,'Utzi gutxienez galdera bat.');d.questions.splice(i,1);dirty=changed=true;render('edit',false);break;
+  case 'share':case 'results':if(view!=='edit'||save())render(a);break;
+  case 'clone':{
+    const next=d.phase==='end'?'start':'end';
+    d={...structuredClone(d),id:uid(),pair:d.id,phase:next,rows:[]};source=pool.findIndex(x=>x.id===d.aid);which=Math.max(0,pool[source]?.inds.findIndex(x=>x.label===d.indicator)??0);lastSuggested=focusKey();kindChosen=false;dirty=true;changed=false;render('edit');notify('Beste neurketarako kopia prest. Gorde galdetegia sortzeko botoiarekin.');break;
+  }
+  case 'link':await copy(linkFor(d));break;
+  case 'offline':download('HeziPlus-galdetegia-'+d.id.slice(-6)+'.html',window.HeziOrria.html(publicData(d)),'text/html;charset=utf-8');break;
+  case 'print':$('#preview').contentWindow.print();break;
+  case 'forms':formsView();break;
+  case 'copygs':try{await navigator.clipboard.writeText($('#gs').value);$('#gsmsg').textContent='Kodea kopiatuta. Itsatsi HeziGaldetegia.gs fitxategian.'}catch{$('#gs').select();$('#gsmsg').textContent='Kodea hautatuta. Sakatu Ctrl+C edo ⌘+C.'}break;
+  case 'downloadgs':download('HeziGaldetegia.gs',$('#gs').value,'text/plain;charset=utf-8');break;
+  case 'backup':downloadCopy(d);break;
+  case 'backupOther':downloadCopy(book[i]);break;
+  case 'manual':manual();break;
+  case 'next':case 'prev':activeRow=(activeRow+(a==='next'?1:-1)+d.rows.length)%d.rows.length;render('results',false);break;
+  case 'remove':if(confirm('Kode honen erregistroa kendu?')){d.rows.splice(activeRow,1);unbacked.add(d.id);activeRow=0;render('results',false)}break;
+  case 'csv':exportCsv();break;
+  case 'copySummary':await copy(summaryText(d));break;
+  case 'sheetNums':{const c=counts(d);await copy(c.n+'\t'+c.y);break}
+  case 'append':{
+    ctx.append(d.aid,d.term,summaryText(d));notify('Laburpena zirriborroari erantsi zaio. Itzultzean, berrikusi eta gorde balorazioa.');break;
+  }
+ }
+ }catch(ex){error(ex)}
+});
+window.addEventListener('beforeunload',e=>{if(unbacked.size||dirty){e.preventDefault();e.returnValue=''}});
+if(window===window.parent)start();
+else{window.HeziGaldetegiak={start,canLeave};setTimeout(()=>{if(!d)start()},1400)}
+})();
+
+</script>
+</body></html>

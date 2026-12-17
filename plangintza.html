@@ -5372,6 +5372,7 @@ function worksheet(v,cur){
  <h4>Jardueraren balorazioa</h4>
  ${r?`<label>Jarduera<select data-cycle-activity>${v.rows.map(x=>choose(esc(x.id),esc(x.name),esc(r.id))).join('')}</select></label>
  <p><b>Benetan egindako orduak:</b> ${n(r.hours)}. <b>Egindako saioak:</b> ${n(r.sessions)}.</p>
+ <button type="button" class="hc-btn" data-galdetegiak="balorazioa">Jardueraren galdetegiak eta ebidentziak</button>
  <form data-cycle-draft data-cycle-assessment>
  <label>Balorazioa (helburua, emaitza eta ebidentzia)<textarea name="statement" maxlength="4000" required placeholder="Zer lortu nahi zenuten? Zer ikusi duzue, eta nola dakizue?">${esc(r.current?.statement??r.follow.evidence??r.fallback.evidence??'')}</textarea></label>
  <fieldset><legend>Ikasleengan ikusitako eragina</legend>${impacts.map((q,i)=>`<label><input type="checkbox" name="impact" value="${i}" ${r.current?.impacts?.includes(i)?'checked':''}>${q}</label>`).join('')}</fieldset>
@@ -5432,7 +5433,7 @@ function paint(){
  let v;try{v=summarize(S,term)}catch(e){root.innerHTML=`<div class="hc-alert"><b>Datuak berrikusteko:</b> ${esc(e.message)}</div>${btn('center','Ikastetxeko datuak')}`;return;}
  const r=bucket(S,term),cur=!v.issues.length&&r.review?.fp===v.fp;
  const nums=[['Jarduera planifikatuak',v.planned],['Ordu planifikatuak',n(v.planHours)],['Egindako orduak',n(v.doneHours)],['Behin etorri direnak',v.totals.participants],['Marka bete gabeak',v.totals.missing]];
- root.innerHTML=`<header class="hc-top"><div class="hc-row"><div><h2>Hezi+ zikloa · BeAren lan-mahaia</h2><p>${esc(S.center.name||'Ikastetxea aukeratu')} · ${esc(S.center.year)}</p></div><label>Aldia<select data-cycle-term>${[1,2,3].map(x=>choose(String(x),x+'. hiruhilekoa',String(term))).join('')}</select></label><label>Lan-modua<select data-cycle-role>${choose('bea','BeA · ikuspegi orokorra',role)}${choose('teacher','Irakaslearentzako argibideak',role)}</select></label></div><p class="hc-muted">Tokiko laguntza-tresna. Ez du baimenik ezartzen, HIKUn bidaltzen edo familien mezurik igortzen. Datu fikziozkoekin probatu.</p></header><div role="status" class="hc-alert">${esc(msg)}</div>${role==='teacher'?`<section class="hc-panel"><h3>Irakaslearentzako argibideak</h3><p>Ireki BeAk emandako jarduerako .xlsx fitxa Excelen. Bete markak eta, behar baduzu, gehitu saioak beheko lerro hutsetan. Gorde .xlsx gisa eta itzuli BeAri ikastetxeak baimendutako kanaletik. Ez duzu laguntzaile honetan saiorik hasi behar.</p>${btn('tracking','BeA: jarduera-fitxa prestatu')}</section>`:`${nextFocus(v,cur)}<nav class="hc-tabs" aria-label="Hezi+ zikloaren urratsak">${steps.map(([id,label,desc],i)=>`<button type="button" data-cycle-step="${id}" ${step===id?'aria-current="step"':''}><b>${i+1}. ${label}</b><small>${desc}</small></button>`).join('')}</nav><div class="hc-metrics">${nums.map(([label,value])=>`<div class="hc-kpi"><b>${value}</b>${label}</div>`).join('')}</div>
+ root.innerHTML=`<header class="hc-top"><div class="hc-row"><div><h2>Hezi+ zikloa · BeAren lan-mahaia</h2><p>${esc(S.center.name||'Ikastetxea aukeratu')} · ${esc(S.center.year)}</p></div><label>Aldia<select data-cycle-term>${[1,2,3].map(x=>choose(String(x),x+'. hiruhilekoa',String(term))).join('')}</select></label><label>Lan-modua<select data-cycle-role>${choose('bea','BeA · ikuspegi orokorra',role)}${choose('teacher','Irakaslearentzako argibideak',role)}</select></label><button type="button" class="hc-btn" data-galdetegiak="sortu" style="background:#801c42">Galdetegiak eta ebidentziak</button></div><p class="hc-muted">Tokiko laguntza-tresna. Ez du baimenik ezartzen, HIKUn bidaltzen edo familien mezurik igortzen. Datu fikziozkoekin probatu.</p></header><div role="status" class="hc-alert">${esc(msg)}</div>${role==='teacher'?`<section class="hc-panel"><h3>Irakaslearentzako argibideak</h3><p>Ireki BeAk emandako jarduerako .xlsx fitxa Excelen. Bete markak eta, behar baduzu, gehitu saioak beheko lerro hutsetan. Gorde .xlsx gisa eta itzuli BeAri ikastetxeak baimendutako kanaletik. Ez duzu laguntzaile honetan saiorik hasi behar.</p>${btn('tracking','BeA: jarduera-fitxa prestatu')}</section>`:`${nextFocus(v,cur)}<nav class="hc-tabs" aria-label="Hezi+ zikloaren urratsak">${steps.map(([id,label,desc],i)=>`<button type="button" data-cycle-step="${id}" ${step===id?'aria-current="step"':''}><b>${i+1}. ${label}</b><small>${desc}</small></button>`).join('')}</nav><div class="hc-metrics">${nums.map(([label,value])=>`<div class="hc-kpi"><b>${value}</b>${label}</div>`).join('')}</div>
  <section class="hc-panel">${panel(v,r,cur)}</section>${v.rows.length?activityList(v):''}`}
  <footer>Egilea: Hezilab · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · <a href="${guide}#page=15" target="_blank" rel="noopener">Kudeaketa-gida, 6–8</a> · <a href="${res}#page=11" target="_blank" rel="noopener">Ebazpena, 11. artikulua</a></footer>`;
  if(focus){root.querySelector(focus)?.focus();focus='';}
@@ -5548,6 +5549,41 @@ root.addEventListener('click',e=>{
  }
 });
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+/* Hezilab · Hezi+ · Galdetegiak. Plangintza irakurtzeko soilik. */
+function openGaldetegiak(fromWorksheet){
+ const host=document.createElement('dialog'), frame=document.createElement('iframe');
+ const scope=root.querySelector('[data-cycle-activity]'),target=fromWorksheet?scope?.value:null;
+ const activities=(S.activities||[]).filter(a=>inPlan(a,term)||String(a.id)===target).map(a=>({
+   id:String(a.id),name:String(a.name||''),objectives:Array.isArray(a.objectives)?a.objectives.slice():[],
+   ach:Array.isArray(a.ach)?a.ach.slice():[],_goalIndicators:{...(a._goalIndicators||{})}
+ }));
+ host.setAttribute('aria-label','Hezi+ · Galdetegiak eta ebidentziak');
+ host.style.cssText='width:min(1200px,99vw);height:96dvh;max-height:98dvh;max-width:99vw;padding:0;border:0;border-radius:12px;background:#fff;overflow:hidden';
+ frame.setAttribute('title','Galdetegiak eta ebidentziak');
+ frame.style.cssText='display:block;width:100%;height:100%;border:0';
+ const close=()=>{host.close();host.remove()};
+ host.addEventListener('cancel',e=>{e.preventDefault();if(!frame.contentWindow?.HeziGaldetegiak||frame.contentWindow.HeziGaldetegiak.canLeave())close()});
+ const append=fromWorksheet?(aid,t,text)=>{
+  const box=root.querySelector('[data-cycle-assessment] textarea[name="statement"]');
+  if(!box||!aid||t!==term||scope?.value!==aid||!activities.some(a=>a.id===aid))throw Error('Ireki jarduera eta hiruhileko bera balorazioan.');
+  if(box.value.includes(text))throw Error('Laburpen hau zirriborroan dago jada.');
+  const val=[box.value,text].filter(Boolean).join('\n');
+  if(val.length>box.maxLength)throw Error('Zirriborroa luzeegia da. Kopiatu laburpena eta laburtu testua.');
+  box.value=val;box.dispatchEvent(new Event('input',{bubbles:true}));
+ }:null;
+ const fallback=()=>{const p=document.createElement('section');p.style.cssText='padding:30px';p.innerHTML='<p>Ezin izan da galdetegien orria ireki. Ireki tresna webgunetik edo kargatu plangintzaren JSON kopia galdetegien orrian.</p><p><a href="https://heziplus.github.io/plangintza-aplikazioa/galdetegiak.html" target="_blank" rel="noopener">Galdetegiak aparte ireki</a></p><button type="button">Itxi</button>';p.querySelector('button').onclick=close;host.replaceChildren(p)};
+ frame.addEventListener('load',()=>{
+  try{
+   frame.contentWindow.HeziGaldetegiak.start({term,code:String(S.center.code||''),year:String(S.center.year||''),label:(S.center.name||'Hezi+')+' · '+term+'. hiruhilekoa',selected:target,activities,close,append});
+  }catch{fallback()}
+ },{once:true});
+ frame.src='galdetegiak.html';
+ host.append(frame);document.body.append(host);host.showModal();
+}
+root.addEventListener('click',e=>{
+ const trigger=e.target.closest('button[data-galdetegiak]');
+ if(trigger)openGaldetegiak(trigger.dataset.galdetegiak==='balorazioa');
+});
 Object.defineProperty(window,'HeziCycle',{value:Object.freeze({version:'2.0',summarize,open:()=>go('cycle')}),configurable:false});
 go('cycle');
 })();
